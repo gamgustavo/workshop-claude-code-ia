@@ -1,0 +1,14 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        # El build es Node puro, sin dependencias: genera dist/ con sitio + slides + muro de participantes
+        - node scripts/validate-participants.mjs
+        - node scripts/build.mjs
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths: []

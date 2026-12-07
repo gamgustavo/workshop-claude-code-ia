@@ -1,0 +1,23 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Validar fichas de participantes
+        run: node scripts/validate-participants.mjs
+      - name: Build del sitio
+        run: node scripts/build.mjs
+      - name: Sintaxis de ejercicios y servidor MCP
+        run: for f in sessions/*/*.mjs mcp/*.mjs shared/*.mjs scripts/*.mjs scripts/hooks/*.mjs; do node --check "$f"; done
+      - name: Sin secretos obvios
+        run: |
+          if git grep -nE 'AKIA[0-9A-Z]{16}|sk-ant-[A-Za-z0-9_-]{20,}' -- . ':!.env.example'; then
+            echo "::error::Se detectó una posible llave en el repo"; exit 1; fi

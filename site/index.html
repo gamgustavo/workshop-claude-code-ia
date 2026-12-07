@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop Claude Code IA · ITZ Data</title>
+  <meta name="description" content="Workshop práctico: prompt engineering, herramientas y MCP, arquitectura agéntica con Claude.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <span class="org">ITZ Data</span>
+      <div class="logo" aria-label="ITZ data"><b>ITZ</b><i>data</i></div>
+    </div>
+    <h1>Workshop<br>Claude Code &amp; IA</h1>
+    <div class="bar"></div>
+    <p>Tres sesiones prácticas de 90 minutos. Clona el repositorio, haz los ejercicios con Claude Code y envía tu Pull Request: se despliega aquí mismo.</p>
+    <a class="btn" href="#sesiones">Ver sesiones</a>
+    <a class="btn ghost" href="#participar">Cómo participar</a>
+    <a class="btn ghost" id="repo-link" href="https://github.com/gamgustavo/workshop-claude-code-ia">Repositorio</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="sesiones">
+    <h2>Las 3 sesiones</h2>
+    <p class="sub">Cada una: ~25 min de teoría con diapositivas y ~65 min de práctica con ejercicios ejecutables.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="n">SESIÓN 1</div>
+        <h3>Prompt engineering y salida estructurada</h3>
+        <ul>
+          <li>System prompts con criterios explícitos</li>
+          <li>Few-shot, esquemas de herramientas, validación y reintentos</li>
+          <li>Lotes, revisión multi-instancia, confianza y revisión humana</li>
+          <li>Skills y comandos personalizados</li>
+        </ul>
+        <div class="links"><a href="slides/s1.html">Diapositivas</a><a data-gh="sessions/01-prompt-engineering">Guía y ejercicios</a></div>
+      </article>
+      <article class="card">
+        <div class="n">SESIÓN 2</div>
+        <h3>Diseño de herramientas e integración MCP</h3>
+        <ul>
+          <li>Interfaces de herramientas, errores estructurados, <code>tool_choice</code></li>
+          <li>Servidor MCP de solo lectura sobre una base de datos</li>
+          <li>Permisos, búsqueda web y ejecución de código</li>
+          <li>Procedencia y errores en sistemas multi-agente</li>
+        </ul>
+        <div class="links"><a href="slides/s2.html">Diapositivas</a><a data-gh="sessions/02-tools-mcp">Guía y ejercicios</a></div>
+      </article>
+      <article class="card">
+        <div class="n">SESIÓN 3</div>
+        <h3>Arquitectura agéntica y orquestación</h3>
+        <ul>
+          <li>Bucle agéntico y <code>stop_reason</code></li>
+          <li>Cadena, paralelo y supervisor; subagentes</li>
+          <li>Reglas de negocio en código, hooks del SDK vs Claude Code</li>
+          <li>Descomposición de tareas, sesiones y reanudación</li>
+        </ul>
+        <div class="links"><a href="slides/s3.html">Diapositivas</a><a data-gh="sessions/03-agentic">Guía y ejercicios</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="participar">
+    <h2>Cómo participar</h2>
+    <p class="sub">Tu primer ejercicio es aparecer en el muro de abajo. Es el mismo flujo que usarás en un proyecto real.</p>
+    <ol class="steps">
+      <li><b>Haz fork</b> del repositorio en GitHub y clónalo.
+        <pre><code>git clone https://github.com/&lt;tu-usuario&gt;/workshop-claude-code-ia.git
+cd workshop-claude-code-ia
+npm install</code></pre></li>
+      <li><b>Abre Claude Code</b> en la carpeta y pídele que cree tu ficha:
+        <pre><code>claude
+&gt; /nuevo-participante &lt;tu-usuario-github&gt; "Tu rol"</code></pre>
+        Se activan: <code>CLAUDE.md</code>, el comando <code>/nuevo-participante</code> y el hook que valida tu JSON al guardarlo.</li>
+      <li><b>Valida y compila</b> en local: <code>npm run validate &amp;&amp; npm run dev</code> → <code>http://localhost:8080</code></li>
+      <li><b>Envía tu Pull Request</b>: <code>git switch -c participante/&lt;usuario&gt;</code>, commit, push y PR hacia <code>main</code>. El CI lo valida.</li>
+      <li><b>Al hacer merge</b>, Amplify construye y publica: tu tarjeta aparece en este sitio.</li>
+    </ol>
+  </section>
+
+  <section id="elementos">
+    <h2>¿Qué elementos de Claude Code intervienen?</h2>
+    <p class="sub">Mientras escribes prompts, fíjate qué pieza se activa. Usa <code>/explica-elementos</code> para verlo.</p>
+    <table>
+      <tr><th>Elemento</th><th>Dónde vive en este repo</th><th>Cuándo interviene</th></tr>
+      <tr><td><b>Memoria</b> (CLAUDE.md)</td><td><code>CLAUDE.md</code></td><td>Siempre: se carga al iniciar la sesión</td></tr>
+      <tr><td><b>Slash commands</b></td><td><code>.claude/commands/</code></td><td>Cuando escribes <code>/nombre</code></td></tr>
+      <tr><td><b>Skills</b></td><td><code>.claude/skills/</code></td><td>Claude las invoca solo si la descripción encaja con tu pedido</td></tr>
+      <tr><td><b>Subagentes</b></td><td><code>.claude/agents/</code></td><td>Delegación con contexto limpio (revisión independiente)</td></tr>
+      <tr><td><b>Hooks</b></td><td><code>.claude/settings.json</code> + <code>scripts/hooks/</code></td><td>Eventos: inicio de sesión, antes/después de herramientas</td></tr>
+      <tr><td><b>MCP</b></td><td><code>.mcp.json</code> + <code>mcp/</code></td><td>Cuando Claude necesita datos de la BD de solicitudes</td></tr>
+      <tr><td><b>Permisos</b></td><td><code>.claude/settings.json</code></td><td>Cada vez que una herramienta pide ejecutarse</td></tr>
+    </table>
+  </section>
+
+  <section id="muro">
+    <h2>Muro de participantes <small id="count" style="font-size:16px;color:#51608f"></small></h2>
+    <p class="sub">Generado en cada despliegue desde <code>participants/*.json</code>.</p>
+    <div class="wall" id="wall"><p class="empty">Cargando…</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© ITZ Data · Workshop Claude Code IA</span>
+    <span id="build">build…</span>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  { "id": "SOL-001", "canal": "web", "fecha": "2026-03-02", "texto": "Buenos días, necesito una constancia de que laboré en el Ministerio de Educación del 2018 al 2022 para tramitar un crédito. Gracias.", "categoria": "constancia_laboral", "urgencia": "baja" },
+  { "id": "SOL-002", "canal": "correo", "fecha": "2026-03-03", "texto": "Me nombraron en un puesto hace 3 meses y todavía no recibo mi primer sueldo. Tengo hijos que mantener, por favor es URGENTE.", "categoria": "consulta_salario", "urgencia": "alta" },
+  { "id": "SOL-003", "canal": "presencial", "fecha": "2026-03-03", "texto": "Quiero solicitar licencia sin goce de sueldo por 6 meses para estudiar una maestría en el extranjero.", "categoria": "licencia", "urgencia": "media" },
+  { "id": "SOL-004", "canal": "web", "fecha": "2026-03-04", "texto": "Mi jefe inmediato me grita frente a todos y me asigna turnos extra sin pagarlos. Quiero denunciarlo.", "categoria": "queja", "urgencia": "alta" },
+  { "id": "SOL-005", "canal": "correo", "fecha": "2026-03-05", "texto": "¿Cuál es el horario de atención de la oficina en la zona 1?", "categoria": "otro", "urgencia": "baja" },
+  { "id": "SOL-006", "canal": "web", "fecha": "2026-03-05", "texto": "Necesito saber en qué estado está mi expediente de nombramiento, lo presenté en enero y nadie me responde. También quiero una constancia de que estoy en trámite.", "categoria": "nombramiento", "urgencia": "media" },
+  { "id": "SOL-007", "canal": "telefono", "fecha": "2026-03-06", "texto": "me descontaron dos veces el IGSS en mi planilla de febrero, quiero que me devuelvan lo cobrado de más", "categoria": "consulta_salario", "urgencia": "media" },
+  { "id": "SOL-008", "canal": "web", "fecha": "2026-03-07", "texto": "Solicito licencia por maternidad. Mi fecha probable de parto es el 15 de abril.", "categoria": "licencia", "urgencia": "media" },
+  { "id": "SOL-009", "canal": "correo", "fecha": "2026-03-08", "texto": "Estoy muy molesta, es la tercera vez que pido mi constancia laboral y siempre me dicen que vuelva la próxima semana. Esto es un abuso.", "categoria": "queja", "urgencia": "media" },
+  { "id": "SOL-010", "canal": "web", "fecha": "2026-03-09", "texto": "Mi hermano falleció y era trabajador del Estado, ¿qué trámite debo hacer para reclamar sus prestaciones?", "categoria": "otro", "urgencia": "alta" },
+  { "id": "SOL-011", "canal": "presencial", "fecha": "2026-03-10", "texto": "Fui ascendido a coordinador pero mi sueldo sigue igual que antes del ascenso. ¿Cuándo se actualiza?", "categoria": "consulta_salario", "urgencia": "media" },
+  { "id": "SOL-012", "canal": "web", "fecha": "2026-03-11", "texto": "Necesito constancia laboral con mi salario mensual y también quiero cambiar de puesto a otra dependencia, ¿cómo se hace?", "categoria": "constancia_laboral", "urgencia": "baja" }
+]

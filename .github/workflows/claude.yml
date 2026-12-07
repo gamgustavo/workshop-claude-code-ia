@@ -1,0 +1,25 @@
+# Ejercicio de la sesión 1: "agrega el feature de Claude a tu repo".
+# Permite mencionar @claude en issues y PRs para que Claude responda, revise o proponga cambios.
+# Requisitos (una sola vez, el instructor o cada participante en su fork):
+#   1. Instalar la GitHub App de Claude:  https://github.com/apps/claude   (o ejecutar /install-github-app en Claude Code)
+#   2. Crear el secreto del repo ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions)
+name: Claude
+on:
+  issue_comment: { types: [created] }
+  pull_request_review_comment: { types: [created] }
+  issues: { types: [opened, assigned] }
+
+jobs:
+  claude:
+    if: contains(github.event.comment.body, '@claude') || contains(github.event.issue.body, '@claude')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}

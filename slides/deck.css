@@ -1,0 +1,96 @@
+/* Estilo ITZ Data: fondo azul #213C8E, etiqueta cyan arriba-izquierda, logo arriba-derecha, línea de acento cyan. Escenario 1920×1080 escalado. */
+:root { --blue: #213c8e; --blue-d: #162b6c; --cyan: #1ec0f0; --white: #fff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0b1434; overflow: hidden; font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; }
+
+#viewport { position: fixed; inset: 0; overflow: hidden; }
+#stage { width: 1920px; height: 1080px; transform-origin: center center; position: absolute; left: 50%; top: 50%; margin: -540px 0 0 -960px; }
+
+.slide { position: absolute; inset: 0; background: var(--blue); color: var(--white); padding: 150px 140px 90px; display: none; }
+.slide.on { display: block; }
+.slide .org { position: absolute; left: 140px; top: 100px; color: var(--cyan); font-size: 28px; }
+.logo { position: absolute; right: 140px; top: 90px; border: 9px solid #fff; border-radius: 8px; padding: 6px 18px 10px; text-align: center; line-height: .9; font-weight: 900; }
+.logo b { display: block; font-size: 54px; letter-spacing: .06em; }
+.logo i { display: block; font-style: normal; font-size: 34px; font-weight: 800; }
+.num { position: absolute; right: 140px; bottom: 44px; font-size: 24px; color: #9db2ee; }
+.bar { width: 240px; height: 8px; background: var(--cyan); margin: 26px 0 40px; }
+
+h1 { font-size: 118px; line-height: 1.04; margin: 0; font-weight: 800; }
+h2 { font-size: 72px; line-height: 1.08; margin: 0; font-weight: 800; }
+.kicker { color: var(--cyan); font-size: 34px; font-weight: 700; letter-spacing: .04em; margin-bottom: 14px; }
+
+/* portada */
+.cover { padding-top: 0; }
+.cover .wrapc { position: absolute; left: 140px; right: 140px; top: 470px; }
+.cover .sub { font-size: 40px; color: #d3ddff; margin-top: 8px; max-width: 1300px; }
+.cover .bar { margin: 50px 0 0; }
+
+/* sección */
+.section .big { position: absolute; left: 140px; top: 330px; right: 140px; }
+.section .n { font-size: 200px; font-weight: 900; color: var(--cyan); line-height: 1; opacity: .95; }
+.section h1 { font-size: 100px; margin-top: 10px; }
+.section .min { font-size: 34px; color: #cfdbff; margin-top: 24px; }
+
+/* listas */
+.slide .body { margin-top: 10px; font-size: 44px; line-height: 1.32; }
+.slide ul { list-style: none; padding: 0; margin: 0; }
+.slide li { padding-left: 54px; position: relative; margin-bottom: 22px; }
+.slide li::before { content: ''; position: absolute; left: 6px; top: .55em; width: 18px; height: 18px; background: var(--cyan); border-radius: 3px; }
+.slide li li { font-size: .82em; margin: 10px 0 0; color: #dfe7ff; }
+.note { position: absolute; left: 140px; right: 140px; bottom: 70px; font-size: 32px; color: #cfdbff; border-left: 8px solid var(--cyan); padding-left: 24px; }
+
+code { font-family: 'Cascadia Code', Consolas, monospace; background: rgba(255,255,255,.14); padding: 0 10px; border-radius: 6px; font-size: .88em; }
+b, strong { color: #fff; font-weight: 800; }
+.cy { color: var(--cyan); }
+
+/* código */
+pre { background: #0d1a46; border-radius: 16px; padding: 34px 40px; font-family: 'Cascadia Code', Consolas, monospace; font-size: 32px; line-height: 1.45; color: #e6edff; margin: 0; overflow: hidden; white-space: pre-wrap; border: 2px solid rgba(255,255,255,.12); }
+pre .k { color: var(--cyan); } pre .c { color: #8ea4de; }
+
+/* tabla */
+table { border-collapse: collapse; width: 100%; font-size: 34px; }
+th { background: var(--cyan); color: #0b1b4a; text-align: left; padding: 16px 24px; font-weight: 800; }
+td { padding: 16px 24px; border-bottom: 2px solid rgba(255,255,255,.18); vertical-align: top; }
+td:first-child { font-weight: 800; color: #fff; white-space: nowrap; }
+
+/* columnas */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 10px; }
+.col h3 { font-size: 46px; margin: 0 0 22px; color: var(--cyan); }
+.col .body { font-size: 38px; }
+.col.bad h3 { color: #ff9b9b; } .col.good h3 { color: #7ff0b0; }
+.col.bad li::before { background: #ff9b9b; } .col.good li::before { background: #7ff0b0; }
+
+/* laboratorio */
+.lab .tag { display: inline-block; background: var(--cyan); color: #0b1b4a; font-weight: 800; font-size: 28px; padding: 6px 22px; border-radius: 99px; margin-bottom: 18px; }
+.lab .goal { font-size: 40px; margin: 6px 0 26px; max-width: 1500px; }
+.lab .row { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.lab .lbl { font-size: 26px; color: var(--cyan); font-weight: 800; letter-spacing: .06em; margin-bottom: 8px; }
+.lab pre { font-size: 30px; padding: 22px 30px; }
+
+/* flujo */
+.flow { display: flex; align-items: stretch; gap: 0; margin-top: 40px; }
+.flow .step { flex: 1; background: rgba(255,255,255,.1); border: 3px solid rgba(255,255,255,.25); border-radius: 18px; padding: 26px 24px; font-size: 34px; text-align: center; }
+.flow .step b { display: block; color: var(--cyan); font-size: 40px; margin-bottom: 8px; }
+.flow .arrow { align-self: center; font-size: 60px; color: var(--cyan); padding: 0 14px; }
+.flow.vertical { flex-direction: column; }
+
+#hud { position: fixed; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255,255,255,.12); z-index: 5; }
+#hud div { height: 100%; background: var(--cyan); width: 0; transition: width .2s; }
+#help { position: fixed; right: 14px; top: 10px; color: #9db2ee; font-size: 13px; z-index: 5; font-family: system-ui; opacity: .8; }
+
+/* vista general (tecla O) */
+body.overview #viewport { display: block; overflow: auto; position: absolute; }
+body.overview { overflow: auto; }
+body.overview #stage { transform: none !important; position: static; margin: 0; width: auto; height: auto; display: grid; grid-template-columns: repeat(4, 480px); gap: 24px; padding: 24px; }
+body.overview .slide { display: block; position: relative; width: 1920px; height: 1080px; zoom: .25; cursor: pointer; }
+body.overview .slide.on { outline: 12px solid var(--cyan); }
+body.overview #hud, body.overview #help { display: none; }
+
+@media print {
+  html, body { overflow: visible; height: auto; background: #fff; }
+  #viewport { position: static; display: block; }
+  #stage { transform: none !important; position: static; margin: 0; width: auto; height: auto; }
+  .slide { display: block !important; position: relative; width: 1920px; height: 1080px; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #hud, #help { display: none; }
+  @page { size: 1920px 1080px; margin: 0; }
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "solicitudes": {
+      "command": "node",
+      "args": ["mcp/solicitudes-server.mjs"],
+      "env": {}
+    }
+  }
+}

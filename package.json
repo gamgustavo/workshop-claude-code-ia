@@ -1,0 +1,43 @@
+{
+  "name": "workshop-claude-code-ia",
+  "version": "1.0.0",
+  "description": "Workshop práctico de IA con Claude: prompt engineering, herramientas/MCP y arquitectura agéntica",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate-participants.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "seed": "node shared/seed-db.mjs",
+    "mcp": "node mcp/solicitudes-server.mjs",
+    "s1:01": "node sessions/01-prompt-engineering/01-system-prompt.mjs",
+    "s1:02": "node sessions/01-prompt-engineering/02-few-shot.mjs",
+    "s1:03": "node sessions/01-prompt-engineering/03-structured-output.mjs",
+    "s1:04": "node sessions/01-prompt-engineering/04-validation-retry.mjs",
+    "s1:05": "node sessions/01-prompt-engineering/05-batch.mjs",
+    "s1:06": "node sessions/01-prompt-engineering/06-multi-pass-review.mjs",
+    "s1:07": "node sessions/01-prompt-engineering/07-confidence-routing.mjs",
+    "s2:01": "node sessions/02-tools-mcp/01-tool-design.mjs",
+    "s2:02": "node sessions/02-tools-mcp/02-structured-errors.mjs",
+    "s2:03": "node sessions/02-tools-mcp/03-tool-choice.mjs",
+    "s2:04": "node sessions/02-tools-mcp/04-mcp-client.mjs",
+    "s2:06": "node sessions/02-tools-mcp/06-builtin-tools.mjs",
+    "s2:07": "node sessions/02-tools-mcp/07-provenance.mjs",
+    "s2:08": "node sessions/02-tools-mcp/08-error-propagation.mjs",
+    "s3:01": "node sessions/03-agentic/01-agent-loop.mjs",
+    "s3:03": "node sessions/03-agentic/03-orchestration.mjs",
+    "s3:04": "node sessions/03-agentic/04-subagents.mjs",
+    "s3:04b": "node sessions/03-agentic/04b-agent-sdk-subagents.mjs",
+    "s3:05": "node sessions/03-agentic/05-programmatic-enforcement.mjs",
+    "s3:06": "node sessions/03-agentic/06-sdk-hooks.mjs",
+    "s3:07": "node sessions/03-agentic/07-decomposition.mjs",
+    "s3:08": "node sessions/03-agentic/08-sessions.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.337",
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

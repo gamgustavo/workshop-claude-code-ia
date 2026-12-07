@@ -1,0 +1,32 @@
+// Ejercicio 2.3 — Distribución de herramientas y control de selección (tool_choice)
+// 1) tool_choice controla CUÁNDO y CUÁL.  2) Menos herramientas por agente = mejor selección.
+import { client, MODEL, title, dump } from '../../shared/client.mjs';
+
+const t = (name, description, props = {}) => ({ name, description, input_schema: { type: 'object', properties: props } });
+const tools = [
+  t('buscar_solicitudes', 'Busca solicitudes por filtros.', { categoria: { type: 'string' } }),
+  t('obtener_solicitud', 'Lee una solicitud por id.', { id: { type: 'string' } }),
+  t('estadisticas', 'Conteos agregados por categoría.'),
+];
+const msg = [{ role: 'user', content: '¿Cuántas solicitudes de licencia hay?' }];
+
+const casos = [
+  ['auto  (el modelo decide; puede responder sin herramienta)', { type: 'auto' }],
+  ['any   (DEBE usar alguna herramienta, él elige cuál)', { type: 'any' }],
+  ['tool  (DEBE usar esta herramienta exacta)', { type: 'tool', name: 'estadisticas' }],
+  ['none  (prohibido usar herramientas)', { type: 'none' }],
+];
+for (const [label, tool_choice] of casos) {
+  const r = await client.messages.create({ model: MODEL, max_tokens: 300, tools, tool_choice, messages: msg });
+  title(label);
+  for (const b of r.content) b.type === 'tool_use' ? dump(`🔧 ${b.name}`, b.input) : console.log('💬', b.text?.slice(0, 160));
+}
+
+// Distribución: un agente "analista" recibe SOLO lo que necesita (3-5 herramientas máx.)
+title('Distribución por rol');
+const ROLES = {
+  triage: ['buscar_solicitudes', 'obtener_solicitud'],
+  analista: ['estadisticas'],
+};
+dump('roles', ROLES);
+console.log('📌 Un agente con 18 herramientas elige peor que tres agentes con 6. Y las herramientas peligrosas (escritura) solo al rol que las necesita.');
