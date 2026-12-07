@@ -25,7 +25,12 @@ for (const [label, tool_choice] of casos) {
   try { r = await client.messages.create({ model: MODEL, max_tokens: 4096, tools, tool_choice, messages: msg }); }
   catch (e) { console.log(`⚠️  ${MODEL} no admite este modo (${e.message.slice(0, 80)}…)
    Pruébalo con un modelo que sí: $env:MODEL="claude-haiku-5-5"; npm run s2:03`); continue; }
-  for (const b of r.content) b.type === 'tool_use' ? dump(`🔧 ${b.name}`, b.input) : console.log('💬', b.text?.slice(0, 160));
+  for (const b of r.content) {
+    if (b.type === 'tool_use') dump(`🔧 ${b.name}`, b.input);
+    else if (b.type === 'text') console.log('💬', b.text.slice(0, 160));
+    // otros bloques (p. ej. 'thinking') no se muestran
+  }
+  if (!r.content.some((b) => b.type === 'tool_use' || b.type === 'text')) console.log('(sin herramienta ni texto)');
 }
 
 // Distribución: un agente "analista" recibe SOLO lo que necesita (3-5 herramientas máx.)
