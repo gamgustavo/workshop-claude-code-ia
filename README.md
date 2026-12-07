@@ -3,7 +3,7 @@
 Tres sesiones prácticas de **90 minutos** sobre IA con Claude. Clonas este repo, haces los ejercicios con
 Claude Code y envías **Pull Requests**; al hacer merge, **AWS Amplify** despliega el sitio.
 
-🌐 Sitio: https://workshop-claude-code-ia.amplify.app · 📺 Diapositivas: `/slides/`
+🌐 Sitio: https://main.d34jy34q9pj877.amplifyapp.com · 📺 Diapositivas: `/slides/`
 
 | Sesión | Tema | Guía |
 |---|---|---|

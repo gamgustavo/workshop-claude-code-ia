@@ -33,3 +33,11 @@ Usa la API de Amplify `create-deployment` + subida de un zip + `start-deployment
 ## Si el build falla
 Casi siempre es una ficha inválida: el build ejecuta `validate-participants` y se detiene con el motivo.
 Eso **es deseado**: un PR roto no debe desplegarse.
+
+## Estado actual del despliegue
+- App Amplify: `workshop-claude-code-ia` · id `d34jy34q9pj877` · región `us-east-2` · rama `main`
+- URL: https://main.d34jy34q9pj877.amplifyapp.com
+- Se desplegó **manualmente** (Opción B). Para que cada merge despliegue solo, conecta GitHub (Opción A) desde la consola:
+  *App → Hosting → Connect repository*. Amplify tomará `amplify.yml` y reemplazará el despliegue manual.
+- Nota: la app `workshop-claude-code-ia.amplify.app` que existía antes no era visible con las credenciales del usuario IAM
+  `wokshop-onsec` (probablemente vive en otra cuenta); por eso se creó esta nueva.
