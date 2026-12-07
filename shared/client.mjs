@@ -17,16 +17,6 @@ if (!process.env.ANTHROPIC_API_KEY && !process.argv.includes('--dry')) {
 // apiKey de relleno solo para permitir --dry (ver arriba); las llamadas reales exigen la variable de entorno
 export const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY ?? 'dry-run' });
 
-// Los ejercicios necesitan respuestas cortas y tool_choice forzado: desactivamos el "thinking" por defecto.
-// (Con thinking activo, un max_tokens bajo se gasta pensando y la respuesta sale vacía.) Para activarlo: THINKING=on
-if (process.env.THINKING !== 'on') {
-  for (const res of [client.messages, client.beta?.messages]) {
-    if (!res) continue;
-    const create = res.create.bind(res);
-    res.create = (body, opts) => create({ thinking: { type: 'disabled' }, ...body }, opts);
-  }
-}
-
 export const solicitudes = () =>
   JSON.parse(readFileSync(path.join(here, 'data', 'solicitudes.json'), 'utf8'));
 

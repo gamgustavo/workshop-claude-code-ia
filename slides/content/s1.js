@@ -10,7 +10,7 @@ window.DECK = {
       '**80–90** Tu PR: aparece en el muro del sitio' ],
       note: 'Formato: 25% explicación · 75% manos en el teclado' },
     { t: 'section', n: '0', title: 'Setup', min: '10 min · todos con el repo funcionando' },
-    { t: 'code', kicker: 'SETUP', title: 'Del fork al primer ejercicio', code: '# 1. Fork en GitHub y clonar\ngit clone https://github.com/<tu-usuario>/workshop-claude-code-ia.git\ncd workshop-claude-code-ia\nnpm install\n\n# 2. API key (solo en tu terminal, nunca en el repo)\n$env:ANTHROPIC_API_KEY = "sk-ant-..."\n\n# 3. Primer ejercicio\nnpm run s1:01', note: 'Node ≥ 22.5. Si algo falla, pregúntale a Claude Code: "npm run s1:01 falla con este error…"' },
+    { t: 'code', kicker: 'SETUP', title: 'Del fork al primer ejercicio', code: '# 1. Fork en GitHub y clonar\ngit clone https://github.com/<tu-usuario>/workshop-claude-code-ia.git\ncd workshop-claude-code-ia\nnpm install\n\n# 2. API key (solo en tu terminal, nunca en el repo)\n$env:ANTHROPIC_API_KEY = "sk-ant-..."\n\n# 3. Primer ejercicio\nnpm run s1:01', note: 'Luego abre `claude` y escribe {{/empezar}}: te da la bienvenida, revisa tu entorno y te guía ejercicio por ejercicio.' },
     { t: 'bullets', kicker: 'ANTES DE EMPEZAR', title: 'Claude Code en 60 segundos', items: [
       '**CLAUDE.md** — memoria del proyecto que se carga siempre',
       '**Slash commands** — prompts reutilizables: `/nuevo-participante`',

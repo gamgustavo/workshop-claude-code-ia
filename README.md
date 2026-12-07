@@ -24,11 +24,22 @@ npm install
 # 2. Tu API key SOLO en tu terminal (nunca en el repo)
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
 
-# 3. Primer ejercicio y primer prompt
-npm run s1:01
+# 3. Abre Claude Code: él te da la bienvenida y te guía
 claude
 ```
-En Claude Code: `/nuevo-participante <tu-usuario> "Tu rol"` → crea tu ficha, un hook la valida → abre tu PR.
+Dentro de Claude Code escribe **`/empezar`**: revisa tu entorno, te ayuda a instalar lo que falte y te explica cómo seguir.
+
+### Todo se hace desde la conversación con Claude
+| Comando | Qué hace |
+|---|---|
+| `/empezar` | Bienvenida, diagnóstico del entorno e instalación guiada |
+| `/sesion 1` | Agenda de la sesión (1, 2 o 3) |
+| `/ejercicio 1.1` | Guía paso a paso: explica, ejecuta, interpreta tu salida, te pregunta y te propone un reto |
+| `/siguiente` | Te lleva al próximo ejercicio pendiente (guarda tu avance en `.workshop-state/`) |
+| `/explica-elementos` | Qué piezas de Claude Code intervinieron |
+| `/nuevo-participante <usuario> "Rol"` | Crea tu ficha para el muro del sitio |
+
+> La `ANTHROPIC_API_KEY` se define en **tu** terminal *antes* de abrir `claude` (nunca en el chat). Catálogo de ejercicios: `sessions/ejercicios.json`.
 
 ## ¿Qué elementos de Claude Code intervienen?
 Este repo está equipado para *verlos funcionar*:

@@ -9,7 +9,14 @@
       "Bash(git status)",
       "Bash(git diff:*)",
       "Bash(git log:*)",
-      "mcp__solicitudes__*"
+      "mcp__solicitudes__*",
+      "Bash(node scripts/workshop.mjs:*)",
+      "Bash(node scripts/show-trace.mjs)",
+      "Bash(npm install)",
+      "Bash(npm run s1:*)",
+      "Bash(npm run s2:*)",
+      "Bash(npm run s3:*)",
+      "Bash(npm run seed)"
     ],
     "deny": [
       "Read(./.env)",
@@ -20,14 +27,44 @@
   },
   "hooks": {
     "SessionStart": [
-      { "hooks": [{ "type": "command", "command": "node scripts/hooks/session-start.mjs" }] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/hooks/session-start.mjs"
+          }
+        ]
+      }
     ],
     "PreToolUse": [
-      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "node scripts/hooks/guard-bash.mjs" }] }
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/hooks/guard-bash.mjs"
+          }
+        ]
+      }
     ],
     "PostToolUse": [
-      { "matcher": "Write|Edit", "hooks": [{ "type": "command", "command": "node scripts/hooks/validate-participant.mjs" }] },
-      { "hooks": [{ "type": "command", "command": "node scripts/hooks/log-tools.mjs" }] }
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/hooks/validate-participant.mjs"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/hooks/log-tools.mjs"
+          }
+        ]
+      }
     ]
   }
 }
