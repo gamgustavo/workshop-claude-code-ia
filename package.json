@@ -11,6 +11,7 @@
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",
     "seed": "node shared/seed-db.mjs",
     "mcp": "node mcp/solicitudes-server.mjs",
+    "s0:00": "node sessions/00-setup/00-hola.mjs",
     "s1:01": "node sessions/01-prompt-engineering/01-system-prompt.mjs",
     "s1:02": "node sessions/01-prompt-engineering/02-few-shot.mjs",
     "s1:03": "node sessions/01-prompt-engineering/03-structured-output.mjs",
