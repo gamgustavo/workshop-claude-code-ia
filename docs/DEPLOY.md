@@ -41,3 +41,6 @@ Eso **es deseado**: un PR roto no debe desplegarse.
   *App → Hosting → Connect repository*. Amplify tomará `amplify.yml` y reemplazará el despliegue manual.
 - Nota: la app `workshop-claude-code-ia.amplify.app` que existía antes no era visible con las credenciales del usuario IAM
   `wokshop-onsec` (probablemente vive en otra cuenta); por eso se creó esta nueva.
+
+> Actualización: la app Amplify original (conectada a GitHub) fue eliminada; la app `d34jy34q9pj877` es de despliegue manual.
+> Pendiente: crear la app conectada a GitHub desde la consola nueva de Amplify (ver Opción A).
