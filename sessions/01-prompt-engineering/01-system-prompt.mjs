@@ -36,7 +36,15 @@ for (const [nombre, system] of [['system prompt VAGO', VAGO], ['system prompt EX
     messages: [{ role: 'user', content: caso.texto }],
   });
   title(nombre);
-  console.log(textOf(r));
+  // Si el modelo no devolvió texto (p. ej. pidió aclaración o se cortó), lo mostramos en vez de imprimir una línea vacía
+  console.log(textOf(r) || `(sin texto · stop_reason=${r.stop_reason} · bloques=${r.content.map((b) => b.type).join(',') || 'ninguno'})`);
 }
+
+console.log(`
+📖 ¿Qué se compara aquí?
+   Ambos reciben LA MISMA solicitud. Lo único que cambia es el system prompt:
+   · VAGO     → "sé preciso": el modelo improvisa formato y categorías (a veces ni responde en el formato esperado).
+   · EXPLÍCITO → categorías definidas + reglas de desempate + formato exacto → respuesta "categoria | urgencia".
+   Compara cada salida con la línea "esperado" de arriba. Esa diferencia ES la lección del ejercicio 1.1.`);
 
 console.log('\n👉 Pruébalo con otro caso:  npm run s1:01 -- SOL-012');
