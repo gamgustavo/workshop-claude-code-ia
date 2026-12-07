@@ -26,7 +26,7 @@
     table: (s) => `${chrome}${head(s)}<table><tr>${s.head.map((h) => `<th>${inline(h)}</th>`).join('')}</tr>${s.rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</table>${note(s)}`,
     cols: (s) => `${chrome}${head(s)}<div class="cols">${[s.left, s.right].map((c) => `<div class="col ${c.cls || ''}"><h3>${inline(c.h)}</h3><div class="body">${c.code ? code(c.code) : list(c.items)}</div></div>`).join('')}</div>${note(s)}`,
     flow: (s) => `${chrome}${head(s)}<div class="flow ${s.vertical ? 'vertical' : ''}">${s.steps.map((st, i) => `${i ? '<div class="arrow">→</div>' : ''}<div class="step"><b>${inline(st[0])}</b>${inline(st[1] || '')}</div>`).join('')}</div>${note(s)}`,
-    lab: (s) => `${chrome}<div class="lab"><span class="tag">🧪 EJERCICIO ${esc(s.id)} · ${esc(s.min || '')}</span><h2>${inline(s.title)}</h2><div class="goal">${inline(s.goal)}</div><div class="row">${s.cmd ? `<div><div class="lbl">EJECUTA</div>${code(s.cmd)}</div>` : ''}${s.prompt ? `<div><div class="lbl">PROMPT PARA CLAUDE CODE</div>${code(s.prompt)}</div>` : ''}</div></div>${note(s)}`,
+    lab: (s) => `${chrome}<div class="lab"><span class="tag">🧪 EJERCICIO ${esc(s.id)} · ${esc(s.min || '')}</span><h2>${inline(s.title)}</h2><div class="goal">${inline(s.goal)}</div><div class="row">${s.cmd ? `<div><div class="lbl">EJECUTA</div>${code(s.cmd)}</div>` : ''}${s.prompt ? `<div><div class="lbl">PROMPT PARA CLAUDE CODE</div>${code(s.prompt)}</div>` : ''}</div></div>${note({ note: s.note || (/^\d/.test(s.id) ? `Para avanzar: escribe {{/ejercicio ${s.id}}} en Claude Code · al terminar, {{/siguiente}}` : '') })}`,
     close: (s) => `${chrome}${head(s)}<div class="body">${list(s.items)}</div>${note(s)}`,
   };
 

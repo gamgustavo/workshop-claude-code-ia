@@ -2,6 +2,9 @@
 // 1) tool_choice controla CUÁNDO y CUÁL.  2) Menos herramientas por agente = mejor selección.
 import { client, MODEL, title, dump } from '../../shared/client.mjs';
 
+// Aquí queremos VER qué modo admite cada modelo: sin el reintento automático de client.mjs.
+process.env.TOOL_CHOICE_FALLBACK = 'off';
+
 const t = (name, description, props = {}) => ({ name, description, input_schema: { type: 'object', properties: props } });
 const tools = [
   t('buscar_solicitudes', 'Busca solicitudes por filtros.', { categoria: { type: 'string' } }),
@@ -17,8 +20,11 @@ const casos = [
   ['none  (prohibido usar herramientas)', { type: 'none' }],
 ];
 for (const [label, tool_choice] of casos) {
-  const r = await client.messages.create({ model: MODEL, max_tokens: 4096, tools, tool_choice, messages: msg });
   title(label);
+  let r;
+  try { r = await client.messages.create({ model: MODEL, max_tokens: 4096, tools, tool_choice, messages: msg }); }
+  catch (e) { console.log(`⚠️  ${MODEL} no admite este modo (${e.message.slice(0, 80)}…)
+   Pruébalo con un modelo que sí: $env:MODEL="claude-haiku-5-5"; npm run s2:03`); continue; }
   for (const b of r.content) b.type === 'tool_use' ? dump(`🔧 ${b.name}`, b.input) : console.log('💬', b.text?.slice(0, 160));
 }
 

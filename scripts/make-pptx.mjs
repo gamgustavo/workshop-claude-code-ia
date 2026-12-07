@@ -157,7 +157,7 @@ const R = {
     };
     if (s.cmd) block('EJECUTA EN LA TERMINAL', s.cmd, 1.4);
     if (s.prompt) block('PROMPT PARA CLAUDE CODE', s.prompt, Math.max(1.2, 6.2 - y - 0.33));
-    note(slide, s);
+    note(slide, { note: s.note || (/^\d/.test(s.id) ? `Para avanzar: escribe {{/ejercicio ${s.id}}} en Claude Code · al terminar, {{/siguiente}}` : '') });
   },
 };
 R.close = R.bullets;
@@ -169,10 +169,8 @@ for (const n of [1, 2, 3]) {
   const pres = new PptxGenJS();
   pres.layout = 'LAYOUT_WIDE';
   pres.title = deck.title; pres.author = 'ITZ Data'; pres.company = 'ITZ Data';
-  const logo = [
-    { rect: { x: 11.55, y: 0.38, w: 1.05, h: 0.78, line: { color: WHITE, width: 3 }, fill: { color: BLUE } } },
-    { text: { text: [{ text: 'ITZ', options: { fontSize: 22, bold: true, breakLine: true, charSpacing: 2 } }, { text: 'data', options: { fontSize: 15, bold: true } }], options: { x: 11.55, y: 0.38, w: 1.05, h: 0.78, align: 'center', valign: 'middle', color: WHITE, fontFace: FONT, margin: 0 } } },
-  ];
+  // Sin logo en el PowerPoint (no se puede verificar su render aquí): solo la etiqueta de texto 'ITZ Data'.
+  const logo = [];
   pres.defineSlideMaster({ title: 'ITZ_CONTENT', background: { color: BLUE }, slideNumber: { x: 11.9, y: 7.05, w: 1, h: 0.3, color: MUTED, fontSize: 11, fontFace: FONT, align: 'right' },
     objects: [{ text: { text: `ITZ Data · ${deck.session}`, options: { x: X, y: 0.45, w: 6, h: 0.35, fontFace: FONT, fontSize: 14, color: CYAN, margin: 0 } } }, ...logo] });
   pres.defineSlideMaster({ title: 'ITZ_COVER', background: { color: BLUE },

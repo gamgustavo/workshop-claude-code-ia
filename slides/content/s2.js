@@ -9,6 +9,7 @@ window.DECK = {
       '**65–85** Bloque C: permisos, herramientas integradas, procedencia, errores multi-agente',
       '**85–90** Cierre y PR' ],
       note: 'Hoy el modelo deja de "hablar" y empieza a "hacer": las herramientas son su interfaz con el mundo.' },
+    { t: 'flow', kicker: 'CÓMO AVANZAR', title: 'Retoma tu guía en Claude Code', steps: [['1 · {{/sesion 2}}', 'Agenda de hoy y tu avance (si es tu primera vez: {{/empezar}})'], ['2 · {{/ejercicio X}}', 'Claude explica, ejecuta, interpreta tu salida y te pregunta'], ['3 · Responde y haz el reto', 'Aprendes haciendo; puedes pedirle ayuda en cualquier momento'], ['4 · {{/siguiente}}', 'Marca el ejercicio como hecho y te lleva al próximo']], note: 'Usa {{/sesion N}} para ver la agenda y {{/explica-elementos}} para ver qué piezas de Claude Code intervinieron.' },
     { t: 'flow', kicker: 'REPASO', title: 'La herramienta es un prompt', steps: [['Nombre', 'verbo + objeto'], ['Descripción', 'qué hace, cuándo usarla, cuándo NO'], ['Esquema', 'enums, límites, defaults'], ['Resultado', 'datos o error estructurado']], note: 'El modelo no ve tu código: solo ve estos cuatro elementos.' },
 
     { t: 'section', n: '2.1', title: 'Diseño de interfaces de herramientas', min: 'Bloque A · 10 min' },
@@ -51,17 +52,17 @@ window.DECK = {
       '**deny gana** sobre allow',
       'Administración centralizada: configuración gestionada, lista blanca/negra de servidores MCP',
       'Principio de mínimo privilegio: un servidor de BD de **solo lectura** no necesita permisos de escritura' ],
-      note: 'Mira .claude/settings.json de este repo: permite npm run validate y bloquea rm -rf y leer .env.' },
+      note: 'Ejercicio 2.5 → {{/ejercicio 2.5}}. Mira .claude/settings.json: permite npm run validate y bloquea rm -rf y leer .env.' },
 
     { t: 'section', n: '2.6', title: 'Herramientas integradas, procedencia y errores', min: 'Bloque C · 13 min' },
-    { t: 'cols', kicker: '2.6', title: 'Búsqueda web y ejecución de código', left: { h: 'web_search', items: ['Ejecutada por Anthropic', 'Devuelve **citas con URL**', 'Limita con `max_uses`', 'Para datos que cambian'] }, right: { h: 'code_execution', items: ['Sandbox aislado', 'El modelo **computa**, no estima', 'Ideal: estadística, tablas, gráficas', 'Resultado verificable'] }, note: 'Ejercicio s2:06 (requiere acceso a esas herramientas en tu cuenta).' },
+    { t: 'cols', kicker: '2.6', title: 'Búsqueda web y ejecución de código', left: { h: 'web_search', items: ['Ejecutada por Anthropic', 'Devuelve **citas con URL**', 'Limita con `max_uses`', 'Para datos que cambian'] }, right: { h: 'code_execution', items: ['Sandbox aislado', 'El modelo **computa**, no estima', 'Ideal: estadística, tablas, gráficas', 'Resultado verificable'] }, note: 'Ejercicio 2.6 → escribe {{/ejercicio 2.6}} (requiere acceso a esas herramientas en tu cuenta). Luego {{/siguiente}}.' },
     { t: 'bullets', kicker: '2.7', title: 'Procedencia y síntesis multi-fuente', items: [
       'Cada afirmación lleva **fuente + fecha**',
       'Dos fuentes difieren → **no promediar ni elegir en silencio**',
       'Reporta el conflicto y su posible explicación (fechas, definiciones)',
       'Los datos recientes tienen precedencia **solo** si hablan de lo mismo' ],
-      note: 'Ejercicio s2:07 — plantilla con F1, F2 y F3. Cambia las fechas y mira qué ocurre.' },
-    { t: 'cols', kicker: '2.8', title: 'Propagación de errores en multi-agente', left: { cls: 'bad', h: 'Anti-patrones', items: ['Silenciar: fallo → lista vacía ("no hay resultados")', 'Abortar todo por un subagente caído'] }, right: { cls: 'good', h: 'Recomendado', items: ['Error **estructurado**: qué se intentó', 'Resultado parcial + alternativas', 'El coordinador declara **brechas de cobertura**'] }, note: 'Ejercicio s2:08 — compara las 3 políticas con el mismo fallo simulado.' },
+      note: 'Ejercicio 2.7 → {{/ejercicio 2.7}}: plantilla con F1, F2 y F3. Cambia las fechas y mira qué ocurre.' },
+    { t: 'cols', kicker: '2.8', title: 'Propagación de errores en multi-agente', left: { cls: 'bad', h: 'Anti-patrones', items: ['Silenciar: fallo → lista vacía ("no hay resultados")', 'Abortar todo por un subagente caído'] }, right: { cls: 'good', h: 'Recomendado', items: ['Error **estructurado**: qué se intentó', 'Resultado parcial + alternativas', 'El coordinador declara **brechas de cobertura**'] }, note: 'Ejercicio 2.8 → {{/ejercicio 2.8}}: compara las 3 políticas con el mismo fallo simulado.' },
     { t: 'close', kicker: 'CIERRE · 5 MIN', title: 'Qué te llevas', items: [
       'Herramientas bien diseñadas = menos errores del agente',
       'Errores estructurados convierten fallas en decisiones',

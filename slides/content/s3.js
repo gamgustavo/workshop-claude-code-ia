@@ -9,6 +9,7 @@ window.DECK = {
       '**60–80** Bloque C: reglas en código, hooks, descomposición, sesiones',
       '**80–90** Demo final y PR' ],
       note: 'Hoy juntamos todo: prompts + herramientas + MCP → un sistema que decide y actúa.' },
+    { t: 'flow', kicker: 'CÓMO AVANZAR', title: 'Retoma tu guía en Claude Code', steps: [['1 · {{/sesion 3}}', 'Agenda de hoy y tu avance (si es tu primera vez: {{/empezar}})'], ['2 · {{/ejercicio X}}', 'Claude explica, ejecuta, interpreta tu salida y te pregunta'], ['3 · Responde y haz el reto', 'Aprendes haciendo; puedes pedirle ayuda en cualquier momento'], ['4 · {{/siguiente}}', 'Marca el ejercicio como hecho y te lleva al próximo']], note: 'Usa {{/sesion N}} para ver la agenda y {{/explica-elementos}} para ver qué piezas de Claude Code intervinieron.' },
 
     { t: 'section', n: '3.1', title: 'El bucle agéntico', min: 'Bloque A · 20 min' },
     { t: 'flow', kicker: '3.1', title: 'Un agente es un bucle', steps: [['1 · Llamar', 'Enviar mensajes + herramientas al modelo'], ['2 · Leer', 'Mirar `stop_reason`'], ['3 · Actuar', 'Si `tool_use`: ejecutar y añadir `tool_result`'], ['4 · Repetir', 'Si `end_turn`: terminar']], note: 'El modelo decide el siguiente paso; tu código ejecuta y devuelve resultados.' },
@@ -41,14 +42,14 @@ window.DECK = {
       'Cada subtarea con **contexto acotado** y objetivo verificable',
       'Re-planifica si un hallazgo cambia el terreno',
       'Sintetiza al final con solo los hallazgos relevantes' ],
-      note: 'Ejercicio s3:07: auditoría de calidad de clasificación con plan dinámico.' },
+      note: 'Ejercicio 3.7 → {{/ejercicio 3.7}}: auditoría de calidad de clasificación con plan dinámico.' },
     { t: 'bullets', kicker: '3.8', title: 'Estado de sesión y reanudación', items: [
       '**Claude Code**: `--continue`, `--resume`, `/compact`, `/clear`',
       '**Agent SDK**: guarda `session_id` → `options.resume`',
       '**fork**: bifurca sin tocar la sesión original',
       '**API cruda**: la sesión ES tu arreglo `messages`; persístelo',
       '¿Datos viejos? Mejor sesión nueva con un **resumen** de lo aprendido' ],
-      note: 'Ejercicio s3:08: recuerda un dato, reanuda, bifurca y comprueba que el original no cambió.' },
+      note: 'Ejercicio 3.8 → {{/ejercicio 3.8}}: recuerda un dato, reanuda, bifurca y comprueba que el original no cambió.' },
 
     { t: 'close', kicker: 'CIERRE · 10 MIN', title: 'Lo que construimos en 3 sesiones', items: [
       '**S1** Prompts precisos + salida estructurada validada',

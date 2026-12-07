@@ -1,134 +1,402 @@
 [
-  { "id": "1.1", "sesion": 1, "titulo": "System prompts con criterios explícitos", "comando": "npm run s1:01", "archivo": "sessions/01-prompt-engineering/01-system-prompt.mjs",
+  {
+    "id": "1.1",
+    "sesion": 1,
+    "titulo": "System prompts con criterios explícitos",
+    "comando": "npm run s1:01",
+    "archivo": "sessions/01-prompt-engineering/01-system-prompt.mjs",
     "objetivo": "Ver que un system prompt con categorías definidas, reglas de desempate y formato exacto supera a uno vago ('sé preciso') con la MISMA solicitud.",
-    "observar": ["La salida del prompt VAGO (formato libre, a veces inconsistente)", "La salida del EXPLÍCITO vs la línea 'esperado'", "Qué regla de desempate decide el caso"],
+    "observar": [
+      "La salida del prompt VAGO (formato libre, a veces inconsistente)",
+      "La salida del EXPLÍCITO vs la línea 'esperado'",
+      "Qué regla de desempate decide el caso"
+    ],
     "pregunta": "¿Qué regla concreta del system prompt explícito hace que SOL-009 sea 'queja' y no 'constancia_laboral'?",
-    "reto": "Prueba con SOL-012 (dos peticiones) y propón una regla nueva que lo resuelva.", "elementos": "Ninguno de Claude Code: es la API directa. En Claude Code, el equivalente es CLAUDE.md." },
-  { "id": "1.2", "sesion": 1, "titulo": "Few-shot: cuándo los ejemplos superan a las instrucciones", "comando": "npm run s1:02", "archivo": "sessions/01-prompt-engineering/02-few-shot.mjs",
+    "reto": "Prueba con SOL-012 (dos peticiones) y propón una regla nueva que lo resuelva.",
+    "elementos": "Ninguno de Claude Code: es la API directa. En Claude Code, el equivalente es CLAUDE.md."
+  },
+  {
+    "id": "1.2",
+    "sesion": 1,
+    "titulo": "Few-shot: cuándo los ejemplos superan a las instrucciones",
+    "comando": "npm run s1:02",
+    "archivo": "sessions/01-prompt-engineering/02-few-shot.mjs",
     "objetivo": "Medir la precisión sobre 12 solicitudes con y sin ejemplos, y entender que los ejemplos enseñan formato y casos borde.",
-    "observar": ["Qué solicitudes fallan en zero-shot", "Si few-shot corrige el patrón o solo casos sueltos", "El marcador final zero-shot vs few-shot"],
+    "observar": [
+      "Qué solicitudes fallan en zero-shot",
+      "Si few-shot corrige el patrón o solo casos sueltos",
+      "El marcador final zero-shot vs few-shot"
+    ],
     "pregunta": "¿Qué patrón comparten los casos que fallan en zero-shot?",
-    "reto": "Agrega UN ejemplo a EJEMPLOS que corrija el patrón (no el caso puntual) y vuelve a medir.", "elementos": "Edit (cuando Claude modifica el archivo) y Bash (cuando ejecuta la medición)." },
-  { "id": "1.3", "sesion": 1, "titulo": "Salida estructurada con esquemas de herramientas", "comando": "npm run s1:03", "archivo": "sessions/01-prompt-engineering/03-structured-output.mjs",
+    "reto": "Agrega UN ejemplo a EJEMPLOS que corrija el patrón (no el caso puntual) y vuelve a medir.",
+    "elementos": "Edit (cuando Claude modifica el archivo) y Bash (cuando ejecuta la medición)."
+  },
+  {
+    "id": "1.3",
+    "sesion": 1,
+    "titulo": "Salida estructurada con esquemas de herramientas",
+    "comando": "npm run s1:03",
+    "archivo": "sessions/01-prompt-engineering/03-structured-output.mjs",
     "objetivo": "Usar una 'herramienta' cuyo input_schema es el JSON deseado y forzarla con tool_choice para obtener salida estructurada.",
-    "observar": ["El JSON producido para SOL-001 y para SOL-012", "Cómo se llenan 'peticiones_adicionales' y 'periodo_laborado' (null cuando no hay dato)", "Que el enum de categoría se respeta"],
+    "observar": [
+      "El JSON producido para SOL-001 y para SOL-012",
+      "Cómo se llenan 'peticiones_adicionales' y 'periodo_laborado' (null cuando no hay dato)",
+      "Que el enum de categoría se respeta",
+      "Nota: Sonnet/Opus/Fable no admiten tool_choice forzado; el cliente reintenta con 'auto' + instrucción y te avisa. Haiku sí lo admite."
+    ],
     "pregunta": "¿Por qué 'periodo_laborado' es opcional y nullable en vez de required?",
-    "reto": "Agrega el campo 'dependencia' (string o null) y comprueba que NO inventa valores cuando el texto no la menciona.", "elementos": "Ninguno de Claude Code (API directa)." },
-  { "id": "1.4", "sesion": 1, "titulo": "Validación, reintentos y retroalimentación", "comando": "npm run s1:04", "archivo": "sessions/01-prompt-engineering/04-validation-retry.mjs",
+    "reto": "Agrega el campo 'dependencia' (string o null) y comprueba que NO inventa valores cuando el texto no la menciona.",
+    "elementos": "Ninguno de Claude Code (API directa)."
+  },
+  {
+    "id": "1.4",
+    "sesion": 1,
+    "titulo": "Validación, reintentos y retroalimentación",
+    "comando": "npm run s1:04",
+    "archivo": "sessions/01-prompt-engineering/04-validation-retry.mjs",
     "objetivo": "Atrapar errores SEMÁNTICOS (fechas invertidas) en código y devolver el error exacto al modelo con is_error:true para que se corrija.",
-    "observar": ["El primer intento y el error de validación", "Cómo cambia el segundo intento tras recibir el error", "Cuántos intentos necesitó"],
+    "observar": [
+      "El primer intento y el error de validación",
+      "Cómo cambia el segundo intento tras recibir el error",
+      "Cuántos intentos necesitó"
+    ],
     "pregunta": "¿Qué tipo de error NO se arregla con reintentos y por qué?",
-    "reto": "Añade a Schema una regla semántica nueva y muestra el mensaje de error que recibe el modelo.", "elementos": "Es el mismo patrón del hook PostToolUse de .claude/settings.json: valida y devuelve el error a Claude." },
-  { "id": "1.5", "sesion": 1, "titulo": "Procesamiento por lotes (Batch API)", "comando": "npm run s1:05 -- --dry", "archivo": "sessions/01-prompt-engineering/05-batch.mjs",
+    "reto": "Añade a Schema una regla semántica nueva y muestra el mensaje de error que recibe el modelo.",
+    "elementos": "Es el mismo patrón del hook PostToolUse de .claude/settings.json: valida y devuelve el error a Claude."
+  },
+  {
+    "id": "1.5",
+    "sesion": 1,
+    "titulo": "Procesamiento por lotes (Batch API)",
+    "comando": "npm run s1:05 -- --dry",
+    "archivo": "sessions/01-prompt-engineering/05-batch.mjs",
     "objetivo": "Entender cuándo usar la Message Batches API (50% menos costo, hasta 24 h, sin multi-turno) y cómo correlacionar con custom_id.",
-    "observar": ["La forma de una petición de lote (custom_id + params)", "Qué NO soporta un lote"],
+    "observar": [
+      "La forma de una petición de lote (custom_id + params)",
+      "Qué NO soporta un lote"
+    ],
     "pregunta": "¿Un chequeo previo a un merge que bloquea al desarrollador iría en batch o en síncrono? ¿Por qué?",
-    "reto": "Explica cómo reintentar SOLO los custom_id fallidos. Opcional: ejecútalo sin --dry (cuesta poco, usa Haiku).", "elementos": "Ninguno de Claude Code." },
-  { "id": "1.6", "sesion": 1, "titulo": "Revisión multi-instancia y multi-pasada", "comando": "npm run s1:06", "archivo": "sessions/01-prompt-engineering/06-multi-pass-review.mjs",
+    "reto": "Explica cómo reintentar SOLO los custom_id fallidos. Opcional: ejecútalo sin --dry (cuesta poco, usa Haiku).",
+    "elementos": "Ninguno de Claude Code."
+  },
+  {
+    "id": "1.6",
+    "sesion": 1,
+    "titulo": "Revisión multi-instancia y multi-pasada",
+    "comando": "npm run s1:06",
+    "archivo": "sessions/01-prompt-engineering/06-multi-pass-review.mjs",
     "objetivo": "Usar un revisor independiente (sin el razonamiento original) y separar pasadas por elemento de una pasada de integración.",
-    "observar": ["Discrepancias que detecta el revisor independiente", "Qué encuentra la pasada 3 que las pasadas por elemento no ven (duplicados, patrones)"],
+    "observar": [
+      "Discrepancias que detecta el revisor independiente",
+      "Qué encuentra la pasada 3 que las pasadas por elemento no ven (duplicados, patrones)"
+    ],
     "pregunta": "¿Por qué revisar en la misma conversación tiende a confirmar el error?",
-    "reto": "Usa el subagente revisor-independiente de Claude Code sobre tus cambios (git diff).", "elementos": "Subagente .claude/agents/revisor-independiente.md (contexto limpio)." },
-  { "id": "1.7", "sesion": 1, "titulo": "Skills y comandos personalizados", "comando": null, "archivo": ".claude/skills/clasificar-solicitud/SKILL.md",
+    "reto": "Usa el subagente revisor-independiente de Claude Code sobre tus cambios (git diff).",
+    "elementos": "Subagente .claude/agents/revisor-independiente.md (contexto limpio)."
+  },
+  {
+    "id": "1.7",
+    "sesion": 1,
+    "titulo": "Skills y comandos personalizados",
+    "comando": null,
+    "archivo": ".claude/skills/clasificar-solicitud/SKILL.md",
     "objetivo": "Entender la diferencia entre CLAUDE.md, comando, skill y subagente, y ver activarse una skill por su descripción.",
-    "observar": ["Pega el texto de una solicitud SIN decir 'usa la skill': ¿se activa?", "Cómo aparece el comando /nuevo-participante con su argumento $1"],
+    "observar": [
+      "Pega el texto de una solicitud SIN decir 'usa la skill': ¿se activa?",
+      "Cómo aparece el comando /nuevo-participante con su argumento $1"
+    ],
     "pregunta": "¿Qué parte de una skill decide si Claude la usa?",
-    "reto": "Crea .claude/commands/<tu-comando>.md con un argumento y úsalo.", "elementos": "Skill clasificar-solicitud, comandos de .claude/commands/." },
-  { "id": "1.8", "sesion": 1, "titulo": "Confianza, calibración y revisión humana", "comando": "npm run s1:07", "archivo": "sessions/01-prompt-engineering/07-confidence-routing.mjs",
+    "reto": "Crea .claude/commands/<tu-comando>.md con un argumento y úsalo.",
+    "elementos": "Skill clasificar-solicitud, comandos de .claude/commands/."
+  },
+  {
+    "id": "1.8",
+    "sesion": 1,
+    "titulo": "Confianza, calibración y revisión humana",
+    "comando": "npm run s1:07",
+    "archivo": "sessions/01-prompt-engineering/07-confidence-routing.mjs",
     "objetivo": "Calibrar la confianza declarada contra datos etiquetados y enrutar casos ambiguos a una persona.",
-    "observar": ["Precisión real por tramo de confianza", "Cuántos casos van a revisión humana con umbral 0.85"],
+    "observar": [
+      "Precisión real por tramo de confianza",
+      "Cuántos casos van a revisión humana con umbral 0.85"
+    ],
     "pregunta": "¿Por qué la confianza declarada no es una probabilidad?",
-    "reto": "Propón un umbral con los números que viste y justifícalo.", "elementos": "Ninguno de Claude Code." },
-
-  { "id": "2.1", "sesion": 2, "titulo": "Diseño de interfaces de herramientas", "comando": "npm run s2:01", "archivo": "sessions/02-tools-mcp/01-tool-design.mjs",
+    "reto": "Propón un umbral con los números que viste y justifícalo.",
+    "elementos": "Ninguno de Claude Code."
+  },
+  {
+    "id": "2.1",
+    "sesion": 2,
+    "titulo": "Diseño de interfaces de herramientas",
+    "comando": "npm run s2:01",
+    "archivo": "sessions/02-tools-mcp/01-tool-design.mjs",
     "objetivo": "Comprobar que nombres, descripciones y esquemas claros cambian qué herramienta elige el modelo y con qué argumentos.",
-    "observar": ["Qué elige con herramientas ambiguas (get_data/search)", "Qué elige con las bien diseñadas y si respeta enums"],
+    "observar": [
+      "Qué elige con herramientas ambiguas (get_data/search)",
+      "Qué elige con las bien diseñadas y si respeta enums"
+    ],
     "pregunta": "¿Qué dos cosas debe decir una buena descripción además de qué hace?",
-    "reto": "Reescribe la descripción de 'search' para que no se confunda con 'get_data'.", "elementos": "Ninguno de Claude Code (API directa)." },
-  { "id": "2.2", "sesion": 2, "titulo": "Respuestas de error estructuradas", "comando": "npm run s2:02 -- SOL-500", "archivo": "sessions/02-tools-mcp/02-structured-errors.mjs",
+    "reto": "Reescribe la descripción de 'search' para que no se confunda con 'get_data'.",
+    "elementos": "Ninguno de Claude Code (API directa)."
+  },
+  {
+    "id": "2.2",
+    "sesion": 2,
+    "titulo": "Respuestas de error estructuradas",
+    "comando": "npm run s2:02 -- SOL-500",
+    "archivo": "sessions/02-tools-mcp/02-structured-errors.mjs",
     "objetivo": "Ver cómo errorCategory/isRetryable/hint cambian la conducta del agente (reintentar, corregir, parar, escalar).",
-    "observar": ["SOL-500 (transitorio): ¿reintenta?", "Prueba también SOL-404 y SOL-403: ¿qué hace distinto?"],
+    "observar": [
+      "SOL-500 (transitorio): ¿reintenta?",
+      "Prueba también SOL-404 y SOL-403: ¿qué hace distinto?"
+    ],
     "pregunta": "¿Qué pasaría si todas las fallas devolvieran solo 'Error'?",
-    "reto": "Cambia el error de SOL-403 a solo 'Error' y compara el comportamiento.", "elementos": "Ninguno de Claude Code." },
-  { "id": "2.3", "sesion": 2, "titulo": "Distribución de herramientas y tool_choice", "comando": "npm run s2:03", "archivo": "sessions/02-tools-mcp/03-tool-choice.mjs",
+    "reto": "Cambia el error de SOL-403 a solo 'Error' y compara el comportamiento.",
+    "elementos": "Ninguno de Claude Code."
+  },
+  {
+    "id": "2.3",
+    "sesion": 2,
+    "titulo": "Distribución de herramientas y tool_choice",
+    "comando": "npm run s2:03",
+    "archivo": "sessions/02-tools-mcp/03-tool-choice.mjs",
     "objetivo": "Comparar auto, any, tool y none con la misma pregunta, y entender por qué conviene dar pocas herramientas por agente.",
-    "observar": ["Qué herramienta se invoca en cada modo", "En qué modo el modelo responde sin herramienta"],
+    "observar": [
+      "Qué herramienta se invoca en cada modo",
+      "En qué modo el modelo responde sin herramienta",
+      "Con tu modelo, ¿qué modos (tool/any) rechaza la API? Compáralo con MODEL=claude-haiku-5-5."
+    ],
     "pregunta": "¿Cuál modo usarías para garantizar una salida estructurada y cuál para un paso de solo redacción?",
-    "reto": "Reparte las 3 herramientas entre dos roles y justifica.", "elementos": "Ninguno de Claude Code." },
-  { "id": "2.4a", "sesion": 2, "titulo": "Servidor MCP de solo lectura: probarlo sin modelo", "comando": "npm run s2:04", "archivo": "mcp/solicitudes-server.mjs",
+    "reto": "Reparte las 3 herramientas entre dos roles y justifica.",
+    "elementos": "Ninguno de Claude Code."
+  },
+  {
+    "id": "2.4a",
+    "sesion": 2,
+    "titulo": "Servidor MCP de solo lectura: probarlo sin modelo",
+    "comando": "npm run s2:04",
+    "archivo": "mcp/solicitudes-server.mjs",
     "objetivo": "Entender un servidor MCP (tools + resource) y probarlo con un cliente propio, sin API key.",
-    "observar": ["Las herramientas que ve el modelo (nombre, descripción, readOnly)", "El error estructurado de SOL-999", "El intento de inyección SQL rechazado por el esquema"],
+    "observar": [
+      "Las herramientas que ve el modelo (nombre, descripción, readOnly)",
+      "El error estructurado de SOL-999",
+      "El intento de inyección SQL rechazado por el esquema"
+    ],
     "pregunta": "¿Cuáles son las 3 capas que hacen de este servidor uno de solo lectura?",
-    "reto": "Explica qué pasaría si 'estadisticas' aceptara un string libre en vez de un enum.", "elementos": "MCP (servidor mcp/solicitudes-server.mjs)." },
-  { "id": "2.4b", "sesion": 2, "titulo": "Conectar el MCP a Claude Code", "comando": null, "archivo": ".mcp.json",
+    "reto": "Explica qué pasaría si 'estadisticas' aceptara un string libre en vez de un enum.",
+    "elementos": "MCP (servidor mcp/solicitudes-server.mjs)."
+  },
+  {
+    "id": "2.4b",
+    "sesion": 2,
+    "titulo": "Conectar el MCP a Claude Code",
+    "comando": null,
+    "archivo": ".mcp.json",
     "objetivo": "Usar el servidor MCP desde esta misma sesión de Claude Code y ver qué herramientas intervienen.",
-    "observar": ["Ejecuta /mcp y confirma que 'solicitudes' está conectado", "Pregunta: ¿cuántas solicitudes hay por categoría?", "Pide el texto completo de la más antigua de urgencia alta (encadena 2 herramientas)"],
+    "observar": [
+      "Ejecuta /mcp y confirma que 'solicitudes' está conectado",
+      "Pregunta: ¿cuántas solicitudes hay por categoría?",
+      "Pide el texto completo de la más antigua de urgencia alta (encadena 2 herramientas)"
+    ],
     "pregunta": "¿Qué herramientas MCP usó Claude y en qué orden? (/explica-elementos te lo muestra)",
-    "reto": "Pide 'obtén la solicitud SOL-999' y observa cómo explica el error not_found.", "elementos": "MCP + permisos (allow mcp__solicitudes__*) + hook log-tools." },
-  { "id": "2.4c", "sesion": 2, "titulo": "Extender el servidor MCP", "comando": null, "archivo": "mcp/solicitudes-server.mjs",
+    "reto": "Pide 'obtén la solicitud SOL-999' y observa cómo explica el error not_found.",
+    "elementos": "MCP + permisos (allow mcp__solicitudes__*) + hook log-tools."
+  },
+  {
+    "id": "2.4c",
+    "sesion": 2,
+    "titulo": "Extender el servidor MCP",
+    "comando": null,
+    "archivo": "mcp/solicitudes-server.mjs",
     "objetivo": "Añadir una herramienta nueva de SOLO lectura y probarla.",
-    "observar": ["Que la descripción diga cuándo usarla y cuándo no", "Que use consultas acotadas y LIMIT"],
+    "observar": [
+      "Que la descripción diga cuándo usarla y cuándo no",
+      "Que use consultas acotadas y LIMIT"
+    ],
     "pregunta": "¿Dónde pondrías una herramienta de escritura: en este servidor o en otro? ¿Por qué?",
-    "reto": "Pídele a Claude que añada 'solicitudes_por_canal', reinicia el servidor (/mcp) y pruébala con npm run s2:04.", "elementos": "Read/Edit, MCP." },
-  { "id": "2.5", "sesion": 2, "titulo": "Permisos y control administrativo de MCP", "comando": null, "archivo": "sessions/02-tools-mcp/05-permissions.md",
+    "reto": "Pídele a Claude que añada 'solicitudes_por_canal', reinicia el servidor (/mcp) y pruébala con npm run s2:04.",
+    "elementos": "Read/Edit, MCP."
+  },
+  {
+    "id": "2.5",
+    "sesion": 2,
+    "titulo": "Permisos y control administrativo de MCP",
+    "comando": null,
+    "archivo": "sessions/02-tools-mcp/05-permissions.md",
     "objetivo": "Entender alcances (local/project/user), permisos allow/deny y el control administrativo de servidores MCP.",
-    "observar": ["Lee 05-permissions.md", "Abre .claude/settings.json y localiza allow y deny", "Quita temporalmente mcp__solicitudes__* de allow y pide estadísticas: ¿qué cambia?"],
+    "observar": [
+      "Lee 05-permissions.md",
+      "Abre .claude/settings.json y localiza allow y deny",
+      "Quita temporalmente mcp__solicitudes__* de allow y pide estadísticas: ¿qué cambia?"
+    ],
     "pregunta": "¿Qué gana si un permiso está en allow y también en deny?",
-    "reto": "Añade a deny una sola herramienta MCP y pide algo que la necesite.", "elementos": "Permisos (settings.json)." },
-  { "id": "2.6", "sesion": 2, "titulo": "Herramientas integradas: búsqueda web y ejecución de código", "comando": "npm run s2:06", "archivo": "sessions/02-tools-mcp/06-builtin-tools.mjs",
+    "reto": "Añade a deny una sola herramienta MCP y pide algo que la necesite.",
+    "elementos": "Permisos (settings.json)."
+  },
+  {
+    "id": "2.6",
+    "sesion": 2,
+    "titulo": "Herramientas integradas: búsqueda web y ejecución de código",
+    "comando": "npm run s2:06",
+    "archivo": "sessions/02-tools-mcp/06-builtin-tools.mjs",
     "objetivo": "Usar herramientas ejecutadas por Anthropic: búsqueda web con citas y ejecución de código en sandbox.",
-    "observar": ["Las URLs citadas", "Que la desviación estándar viene de código ejecutado, no estimada"],
+    "observar": [
+      "Las URLs citadas",
+      "Que la desviación estándar viene de código ejecutado, no estimada"
+    ],
     "pregunta": "¿Cuándo preferirías code_execution sobre pedirle al modelo que calcule 'de cabeza'?",
-    "reto": "Si falla por tipo de herramienta desconocido, pide a Claude que revise la documentación vigente y corrija los identificadores de versión.", "elementos": "Ninguno de Claude Code (API directa). Puede requerir acceso a esas herramientas en tu cuenta." },
-  { "id": "2.7", "sesion": 2, "titulo": "Procedencia y síntesis multi-fuente", "comando": "npm run s2:07", "archivo": "sessions/02-tools-mcp/07-provenance.mjs",
+    "reto": "Si falla por tipo de herramienta desconocido, pide a Claude que revise la documentación vigente y corrija los identificadores de versión.",
+    "elementos": "Ninguno de Claude Code (API directa). Puede requerir acceso a esas herramientas en tu cuenta."
+  },
+  {
+    "id": "2.7",
+    "sesion": 2,
+    "titulo": "Procedencia y síntesis multi-fuente",
+    "comando": "npm run s2:07",
+    "archivo": "sessions/02-tools-mcp/07-provenance.mjs",
     "objetivo": "Producir una síntesis donde cada afirmación cita fuente y fecha, y los conflictos se reportan en vez de resolverse en silencio.",
-    "observar": ["El conflicto 4,820 vs 5,140 trabajadores", "La 'posible_explicacion'"],
+    "observar": [
+      "El conflicto 4,820 vs 5,140 trabajadores",
+      "La 'posible_explicacion'"
+    ],
     "pregunta": "¿Por qué no se promedian dos cifras en conflicto?",
-    "reto": "Cambia las fechas de F1 y F2 y observa si la explicación cambia.", "elementos": "Ninguno de Claude Code." },
-  { "id": "2.8", "sesion": 2, "titulo": "Propagación de errores en multi-agente", "comando": "npm run s2:08", "archivo": "sessions/02-tools-mcp/08-error-propagation.mjs",
+    "reto": "Cambia las fechas de F1 y F2 y observa si la explicación cambia.",
+    "elementos": "Ninguno de Claude Code."
+  },
+  {
+    "id": "2.8",
+    "sesion": 2,
+    "titulo": "Propagación de errores en multi-agente",
+    "comando": "npm run s2:08",
+    "archivo": "sessions/02-tools-mcp/08-error-propagation.mjs",
     "objetivo": "Comparar tres políticas ante la falla de un subagente: silenciar, abortar y propagar contexto.",
-    "observar": ["En la política A el coordinador afirma 'no hay jurisprudencia' (falso)", "En la C declara la brecha de cobertura"],
+    "observar": [
+      "En la política A el coordinador afirma 'no hay jurisprudencia' (falso)",
+      "En la C declara la brecha de cobertura"
+    ],
     "pregunta": "¿Qué información mínima debe incluir un error de subagente?",
-    "reto": "Añade un tercer subagente que falle de forma distinta (permisos) y decide cómo se reporta.", "elementos": "Ninguno de Claude Code." },
-
-  { "id": "3.1", "sesion": 3, "titulo": "El bucle agéntico y stop_reason", "comando": "npm run s3:01", "archivo": "sessions/03-agentic/lib.mjs",
+    "reto": "Añade un tercer subagente que falle de forma distinta (permisos) y decide cómo se reporta.",
+    "elementos": "Ninguno de Claude Code."
+  },
+  {
+    "id": "3.1",
+    "sesion": 3,
+    "titulo": "El bucle agéntico y stop_reason",
+    "comando": "npm run s3:01",
+    "archivo": "sessions/03-agentic/lib.mjs",
     "objetivo": "Ver un agente girar: tool_use continúa, end_turn termina; entender los antipatrones de terminación.",
-    "observar": ["Cuántos turnos usó y qué herramientas llamó en cada uno", "Los stop_reason del log"],
+    "observar": [
+      "Cuántos turnos usó y qué herramientas llamó en cada uno",
+      "Los stop_reason del log"
+    ],
     "pregunta": "¿Por qué no debes decidir que el agente terminó buscando 'listo' en su texto?",
-    "reto": "Baja maxTurns a 2 y describe qué pasa y por qué existe ese tope.", "elementos": "Ninguno de Claude Code (es el bucle que Claude Code ejecuta por dentro)." },
-  { "id": "3.3", "sesion": 3, "titulo": "Patrones: cadena, paralelo y supervisor", "comando": "npm run s3:03", "archivo": "sessions/03-agentic/03-orchestration.mjs",
+    "reto": "Baja maxTurns a 2 y describe qué pasa y por qué existe ese tope.",
+    "elementos": "Ninguno de Claude Code (es el bucle que Claude Code ejecuta por dentro)."
+  },
+  {
+    "id": "3.3",
+    "sesion": 3,
+    "titulo": "Patrones: cadena, paralelo y supervisor",
+    "comando": "npm run s3:03",
+    "archivo": "sessions/03-agentic/03-orchestration.mjs",
     "objetivo": "Comparar tres arquitecturas multi-agente sobre los mismos datos.",
-    "observar": ["Qué paso se ejecuta en paralelo", "Cómo decide el supervisor qué consultar"],
+    "observar": [
+      "Qué paso se ejecuta en paralelo",
+      "Cómo decide el supervisor qué consultar"
+    ],
     "pregunta": "¿Cuándo elegirías cadena en vez de supervisor?",
-    "reto": "Mide el tiempo de cada patrón con Date.now().", "elementos": "Ninguno de Claude Code." },
-  { "id": "3.4", "sesion": 3, "titulo": "Subagentes y paso de contexto (API)", "comando": "npm run s3:04", "archivo": "sessions/03-agentic/04-subagents.mjs",
+    "reto": "Mide el tiempo de cada patrón con Date.now().",
+    "elementos": "Ninguno de Claude Code."
+  },
+  {
+    "id": "3.4",
+    "sesion": 3,
+    "titulo": "Subagentes y paso de contexto (API)",
+    "comando": "npm run s3:04",
+    "archivo": "sessions/03-agentic/04-subagents.mjs",
     "objetivo": "Un coordinador delega en subagentes especializados; ellos NO heredan la conversación, el contexto va explícito.",
-    "observar": ["Si delegó en los dos subagentes en el mismo turno (paralelo)", "Qué contexto les pasó"],
+    "observar": [
+      "Si delegó en los dos subagentes en el mismo turno (paralelo)",
+      "Qué contexto les pasó"
+    ],
     "pregunta": "¿Qué fallaría si el coordinador no incluyera 'contexto' al delegar?",
-    "reto": "Quita el contexto del prompt del subagente y observa el efecto.", "elementos": "Patrón equivalente al subagente de .claude/agents/." },
-  { "id": "3.4b", "sesion": 3, "titulo": "Subagentes con el Claude Agent SDK", "comando": "npm run s3:04b", "archivo": "sessions/03-agentic/04b-agent-sdk-subagents.mjs",
+    "reto": "Quita el contexto del prompt del subagente y observa el efecto.",
+    "elementos": "Patrón equivalente al subagente de .claude/agents/."
+  },
+  {
+    "id": "3.4b",
+    "sesion": 3,
+    "titulo": "Subagentes con el Claude Agent SDK",
+    "comando": "npm run s3:04b",
+    "archivo": "sessions/03-agentic/04b-agent-sdk-subagents.mjs",
     "objetivo": "Lo mismo con el Agent SDK: el bucle, MCP y subagentes ya vienen resueltos.",
-    "observar": ["Las llamadas 'Agent'/'Task' a subagentes", "Que usa el MCP de la sesión 2", "Costo y turnos al final"],
+    "observar": [
+      "Las llamadas 'Agent'/'Task' a subagentes",
+      "Que usa el MCP de la sesión 2",
+      "Costo y turnos al final"
+    ],
     "pregunta": "¿Qué te ahorra el SDK frente a escribir el bucle tú?",
-    "reto": "Si falla por el nombre de la herramienta de subagentes, ajusta allowedTools con la ayuda de Claude.", "elementos": "Subagentes + MCP (versión programática)." },
-  { "id": "3.5", "sesion": 3, "titulo": "Reglas de negocio aplicadas en código", "comando": "npm run s3:05", "archivo": "sessions/03-agentic/05-programmatic-enforcement.mjs",
+    "reto": "Si falla por el nombre de la herramienta de subagentes, ajusta allowedTools con la ayuda de Claude.",
+    "elementos": "Subagentes + MCP (versión programática)."
+  },
+  {
+    "id": "3.5",
+    "sesion": 3,
+    "titulo": "Reglas de negocio aplicadas en código",
+    "comando": "npm run s3:05",
+    "archivo": "sessions/03-agentic/05-programmatic-enforcement.mjs",
     "objetivo": "Garantizar un prerrequisito (verificar identidad) y un límite (1 constancia) en CÓDIGO, aunque el prompt no los mencione.",
-    "observar": ["Si intenta emitir sin verificar y qué le responde el gate", "Qué ocurre con la segunda constancia"],
+    "observar": [
+      "Si intenta emitir sin verificar y qué le responde el gate",
+      "Qué ocurre con la segunda constancia"
+    ],
     "pregunta": "¿Qué reglas de tu trabajo deberían vivir en código y no en un prompt?",
-    "reto": "Quita la verificación del código, deja solo la instrucción en el prompt y corre 5 veces.", "elementos": "Es el mismo principio de los hooks PreToolUse." },
-  { "id": "3.6", "sesion": 3, "titulo": "Hooks: Agent SDK vs Claude Code", "comando": "npm run s3:06", "archivo": "sessions/03-agentic/06-sdk-hooks.mjs",
+    "reto": "Quita la verificación del código, deja solo la instrucción en el prompt y corre 5 veces.",
+    "elementos": "Es el mismo principio de los hooks PreToolUse."
+  },
+  {
+    "id": "3.6",
+    "sesion": 3,
+    "titulo": "Hooks: Agent SDK vs Claude Code",
+    "comando": "npm run s3:06",
+    "archivo": "sessions/03-agentic/06-sdk-hooks.mjs",
     "objetivo": "Ver el mismo concepto (bloquear un comando peligroso) en el SDK y en Claude Code.",
-    "observar": ["El hook del SDK deniega 'rm -rf'", "La bitácora generada por PostToolUse"],
+    "observar": [
+      "El hook del SDK deniega 'rm -rf'",
+      "La bitácora generada por PostToolUse"
+    ],
     "pregunta": "¿Dónde vive el estado en cada tipo de hook?",
-    "reto": "En ESTA sesión pídele a Claude que ejecute 'rm -rf node_modules': el hook scripts/hooks/guard-bash.mjs debe bloquearlo. Luego corre node scripts/show-trace.mjs.", "elementos": "Hooks PreToolUse/PostToolUse (.claude/settings.json) y permisos deny." },
-  { "id": "3.7", "sesion": 3, "titulo": "Estrategias de descomposición de tareas", "comando": "npm run s3:07", "archivo": "sessions/03-agentic/07-decomposition.mjs",
+    "reto": "En ESTA sesión pídele a Claude que ejecute 'rm -rf node_modules': el hook scripts/hooks/guard-bash.mjs debe bloquearlo. Luego corre node scripts/show-trace.mjs.",
+    "elementos": "Hooks PreToolUse/PostToolUse (.claude/settings.json) y permisos deny."
+  },
+  {
+    "id": "3.7",
+    "sesion": 3,
+    "titulo": "Estrategias de descomposición de tareas",
+    "comando": "npm run s3:07",
+    "archivo": "sessions/03-agentic/07-decomposition.mjs",
     "objetivo": "Descomposición adaptativa: mapear, planear, ejecutar subtareas con contexto acotado y sintetizar.",
-    "observar": ["El plan que genera a partir del mapa", "Cómo se acota el contexto de cada subtarea"],
+    "observar": [
+      "El plan que genera a partir del mapa",
+      "Cómo se acota el contexto de cada subtarea"
+    ],
     "pregunta": "¿Cuándo basta una cadena fija y cuándo conviene un plan adaptativo?",
-    "reto": "Cambia el objetivo (argumento) y compara los planes.", "elementos": "Ninguno de Claude Code." },
-  { "id": "3.8", "sesion": 3, "titulo": "Estado de sesión y reanudación", "comando": "npm run s3:08", "archivo": "sessions/03-agentic/08-sessions.mjs",
+    "reto": "Cambia el objetivo (argumento) y compara los planes.",
+    "elementos": "Ninguno de Claude Code."
+  },
+  {
+    "id": "3.8",
+    "sesion": 3,
+    "titulo": "Estado de sesión y reanudación",
+    "comando": "npm run s3:08",
+    "archivo": "sessions/03-agentic/08-sessions.mjs",
     "objetivo": "Reanudar y bifurcar sesiones con el Agent SDK; entender --continue/--resume/--compact en Claude Code.",
-    "observar": ["Que la sesión reanudada recuerda ALFA-7", "Que el fork cambia a BETA-9 sin alterar la original"],
+    "observar": [
+      "Que la sesión reanudada recuerda ALFA-7",
+      "Que el fork cambia a BETA-9 sin alterar la original"
+    ],
     "pregunta": "¿Cuándo es mejor empezar una sesión nueva con un resumen que reanudar?",
-    "reto": "Cierra esta sesión de Claude Code y reanúdala con 'claude --continue'.", "elementos": "Sesiones (SDK y CLI)." }
+    "reto": "Cierra esta sesión de Claude Code y reanúdala con 'claude --continue'.",
+    "elementos": "Sesiones (SDK y CLI)."
+  }
 ]
