@@ -38,7 +38,7 @@ export const HANDLERS = {
 export async function runAgent({ system, prompt, tools = TOOLS, handlers = HANDLERS, model = MODEL, maxTurns = 10, log = true, name = 'agente' }) {
   const messages = [{ role: 'user', content: prompt }];
   for (let turno = 1; turno <= maxTurns; turno++) {
-    const r = await client.messages.create({ model, max_tokens: 2000, system, tools, messages });
+    const r = await client.messages.create({ model, max_tokens: 4096, system, tools, messages });
     messages.push({ role: 'assistant', content: r.content });
     if (log) console.log(`  [${name}] turno ${turno} stop_reason=${r.stop_reason}`);
 

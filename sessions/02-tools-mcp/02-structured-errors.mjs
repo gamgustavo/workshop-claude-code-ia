@@ -29,7 +29,7 @@ title(`Pidiendo ${caso}`);
 const messages = [{ role: 'user', content: `Dame el estado de la solicitud ${caso}. Si falla por algo temporal reintenta; si no, explica qué debo hacer.` }];
 
 for (let turno = 0; turno < 6; turno++) {
-  const r = await client.messages.create({ model: MODEL, max_tokens: 500, tools, messages });
+  const r = await client.messages.create({ model: MODEL, max_tokens: 4096, tools, messages });
   messages.push({ role: 'assistant', content: r.content });
   if (r.stop_reason !== 'tool_use') { title('Respuesta final'); console.log(textOf(r)); break; }
 

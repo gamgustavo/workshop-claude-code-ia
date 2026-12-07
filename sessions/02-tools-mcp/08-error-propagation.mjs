@@ -27,7 +27,7 @@ for (const [nombre, payload] of Object.entries(politicas)) {
   title(nombre);
   if (!payload) { console.log('❌ Sin respuesta: se perdió también el resultado válido de "normativa".'); continue; }
   const r = await client.messages.create({
-    model: MODEL, max_tokens: 500,
+    model: MODEL, max_tokens: 4096,
     system: 'Eres coordinador. Redacta una respuesta para el usuario con los hallazgos recibidos. Declara explícitamente cualquier cobertura incompleta.',
     messages: [{ role: 'user', content: `Pregunta: ¿cuánto dura la licencia de maternidad y hay jurisprudencia?\n\nResultados de subagentes:\n${JSON.stringify(payload, null, 2)}` }],
   });

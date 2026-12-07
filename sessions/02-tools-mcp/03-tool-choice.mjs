@@ -17,7 +17,7 @@ const casos = [
   ['none  (prohibido usar herramientas)', { type: 'none' }],
 ];
 for (const [label, tool_choice] of casos) {
-  const r = await client.messages.create({ model: MODEL, max_tokens: 300, tools, tool_choice, messages: msg });
+  const r = await client.messages.create({ model: MODEL, max_tokens: 4096, tools, tool_choice, messages: msg });
   title(label);
   for (const b of r.content) b.type === 'tool_use' ? dump(`🔧 ${b.name}`, b.input) : console.log('💬', b.text?.slice(0, 160));
 }

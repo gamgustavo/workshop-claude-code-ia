@@ -10,7 +10,7 @@ const data = solicitudes();
 title('Pasada 1: clasificación por elemento (paralelo)');
 const clasif = await Promise.all(data.map(async (s) => {
   const r = await client.messages.create({
-    model: FAST_MODEL, max_tokens: 400, tools: [registrarSolicitud],
+    model: FAST_MODEL, max_tokens: 4096, tools: [registrarSolicitud],
     tool_choice: { type: 'tool', name: 'registrar_solicitud' },
     messages: [{ role: 'user', content: `Clasifica y registra:\n\n${s.texto}` }],
   });
@@ -22,7 +22,7 @@ console.log(clasif.map((c) => `${c.id}: ${c.categoria}`).join('\n'));
 title('Pasada 2: revisor independiente (instancia nueva, sin contexto previo)');
 const veredictos = await Promise.all(clasif.map(async (c) => {
   const r = await client.messages.create({
-    model: MODEL, max_tokens: 300,
+    model: MODEL, max_tokens: 4096,
     system: `Eres auditor. Dada una solicitud y una categoría propuesta, di si es correcta. Categorías válidas: ${CATEGORIAS.join(', ')}. ` +
             'Responde JSON: {"correcta":boolean,"sugerida":"...","motivo":"..."}',
     messages: [{ role: 'user', content: `Solicitud: ${c.texto}\nCategoría propuesta: ${c.categoria}` }],
@@ -35,7 +35,7 @@ dump('discrepancias', discrepancias);
 // PASADA 3 — integración: problemas que solo se ven mirando TODO el lote (duplicados, patrones)
 title('Pasada 3: integración entre elementos');
 const r3 = await client.messages.create({
-  model: MODEL, max_tokens: 600,
+  model: MODEL, max_tokens: 4096,
   system: 'Analiza el lote completo y reporta: (a) posibles duplicados/seguimientos del mismo caso, (b) patrones de queja recurrente por canal. Sé breve y cita IDs.',
   messages: [{ role: 'user', content: clasif.map((c) => `${c.id} [${c.categoria}] ${c.texto}`).join('\n') }],
 });

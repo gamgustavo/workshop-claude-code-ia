@@ -29,7 +29,7 @@ console.log(mapa.text);
 // Paso 2 — PLANEAR a partir del mapa
 title('2) Plan adaptativo');
 const p = await client.messages.create({
-  model: MODEL, max_tokens: 800, tools: [planTool], tool_choice: { type: 'tool', name: 'publicar_plan' },
+  model: MODEL, max_tokens: 4096, tools: [planTool], tool_choice: { type: 'tool', name: 'publicar_plan' },
   messages: [{ role: 'user', content: `Objetivo: ${objetivo}\n\nLo que sabemos del terreno:\n${mapa.text}\n\nDescompón en subtareas.` }],
 });
 const { subtareas } = toolUseOf(p).input;
@@ -46,5 +46,5 @@ for (const st of subtareas.sort((a, b) => a.prioridad - b.prioridad)) {
 
 // Paso 4 — SINTETIZAR
 title('4) Informe final');
-const f = await client.messages.create({ model: MODEL, max_tokens: 900, messages: [{ role: 'user', content: `Objetivo: ${objetivo}\nHallazgos:\n${JSON.stringify(hallazgos, null, 2)}\n\nRedacta el informe ejecutivo (máx. 10 líneas).` }] });
+const f = await client.messages.create({ model: MODEL, max_tokens: 4096, messages: [{ role: 'user', content: `Objetivo: ${objetivo}\nHallazgos:\n${JSON.stringify(hallazgos, null, 2)}\n\nRedacta el informe ejecutivo (máx. 10 líneas).` }] });
 console.log(f.content[0].text);

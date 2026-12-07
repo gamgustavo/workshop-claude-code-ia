@@ -16,7 +16,7 @@ CATEGORÍAS (elige exactamente una):
 
 REGLAS DE DESEMPATE:
 1. Si hay varias peticiones, clasifica por la PRIMERA petición concreta, no por el tono.
-2. "queja" solo si el centro del mensaje es denunciar un trato o incumplimiento; una consulta enojada sigue siendo la consulta.
+2. "queja" si el centro del mensaje es denunciar un mal trato o un incumplimiento REPETIDO del servicio (ej. "es la tercera vez que me dicen que vuelva"); una primera consulta enojada sigue siendo la consulta.
 3. No inventes datos que no estén en el texto.
 
 URGENCIA: alta = riesgo económico inmediato o de seguridad; media = trámite con plazo; baja = informativo.
@@ -31,7 +31,7 @@ dump('esperado', `${caso.categoria} | ${caso.urgencia}`);
 for (const [nombre, system] of [['system prompt VAGO', VAGO], ['system prompt EXPLÍCITO', EXPLICITO]]) {
   const r = await client.messages.create({
     model: MODEL,
-    max_tokens: 200,
+    max_tokens: 4096,
     system,
     messages: [{ role: 'user', content: caso.texto }],
   });

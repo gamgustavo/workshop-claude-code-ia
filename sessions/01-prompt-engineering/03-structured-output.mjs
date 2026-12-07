@@ -34,7 +34,7 @@ if (process.argv[1].endsWith('03-structured-output.mjs')) {
     const s = solicitudes().find((x) => x.id === id);
     const r = await client.messages.create({
       model: MODEL,
-      max_tokens: 500,
+      max_tokens: 4096,
       tools: [registrarSolicitud],
       tool_choice: { type: 'tool', name: 'registrar_solicitud' }, // ← fuerza la salida estructurada
       messages: [{ role: 'user', content: `Clasifica y registra:\n\n${s.texto}` }],

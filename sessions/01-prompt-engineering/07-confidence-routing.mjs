@@ -20,7 +20,7 @@ const tool = {
 
 const filas = await Promise.all(solicitudes().map(async (s) => {
   const r = await client.messages.create({
-    model: MODEL, max_tokens: 300, tools: [tool], tool_choice: { type: 'tool', name: 'clasificar' },
+    model: MODEL, max_tokens: 4096, tools: [tool], tool_choice: { type: 'tool', name: 'clasificar' },
     messages: [{ role: 'user', content: s.texto }],
   });
   const o = toolUseOf(r).input;

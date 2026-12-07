@@ -46,7 +46,7 @@ const tool = {
 
 const contexto = FUENTES.map((f) => `[${f.id}] ${f.nombre} (${f.fecha}): ${f.texto}`).join('\n');
 const r = await client.messages.create({
-  model: MODEL, max_tokens: 1200, tools: [tool], tool_choice: { type: 'tool', name: 'entregar_sintesis' },
+  model: MODEL, max_tokens: 4096, tools: [tool], tool_choice: { type: 'tool', name: 'entregar_sintesis' },
   system: 'Sintetizas fuentes. Reglas: 1) cada dato lleva su fuente y fecha; 2) los datos más recientes tienen precedencia SOLO si el tema es el mismo, pero igual reporta el conflicto; 3) nunca inventes.',
   messages: [{ role: 'user', content: `¿Cuántos trabajadores tiene la oficina y cuánta demanda atiende?\n\n${contexto}` }],
 });

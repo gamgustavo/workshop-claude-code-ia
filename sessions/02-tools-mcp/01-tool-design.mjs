@@ -37,7 +37,7 @@ const BUENAS = [
 const pedido = 'Muéstrame el texto completo del reclamo de mayor urgencia que haya llegado esta semana.';
 
 for (const [nombre, tools] of [['HERRAMIENTAS AMBIGUAS', MALAS], ['HERRAMIENTAS BIEN DISEÑADAS', BUENAS]]) {
-  const r = await client.messages.create({ model: MODEL, max_tokens: 500, tools, messages: [{ role: 'user', content: pedido }] });
+  const r = await client.messages.create({ model: MODEL, max_tokens: 4096, tools, messages: [{ role: 'user', content: pedido }] });
   title(nombre);
   for (const b of r.content) {
     if (b.type === 'text') console.log('💬', b.text);

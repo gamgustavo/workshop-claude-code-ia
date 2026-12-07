@@ -22,8 +22,8 @@ let ok0 = 0, okN = 0;
 
 for (const s of evalSet) {
   const [zero, few] = await Promise.all([
-    client.messages.create({ model: MODEL, max_tokens: 50, system, messages: [{ role: 'user', content: s.texto }] }),
-    client.messages.create({ model: MODEL, max_tokens: 50, system, messages: [...shots, { role: 'user', content: s.texto }] }),
+    client.messages.create({ model: MODEL, max_tokens: 4096, system, messages: [{ role: 'user', content: s.texto }] }),
+    client.messages.create({ model: MODEL, max_tokens: 4096, system, messages: [...shots, { role: 'user', content: s.texto }] }),
   ]);
   const z = textOf(zero).split('|')[0].trim();
   const f = textOf(few).split('|')[0].trim();

@@ -26,7 +26,7 @@ const messages = [{ role: 'user', content: `Clasifica y registra:\n\n${texto}` }
 
 for (let intento = 1; intento <= 3; intento++) {
   const r = await client.messages.create({
-    model: MODEL, max_tokens: 600, tools: [registrarSolicitud],
+    model: MODEL, max_tokens: 4096, tools: [registrarSolicitud],
     tool_choice: { type: 'tool', name: 'registrar_solicitud' }, messages,
   });
   const tu = toolUseOf(r);

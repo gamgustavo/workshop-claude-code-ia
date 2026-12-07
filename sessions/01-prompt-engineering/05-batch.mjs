@@ -12,7 +12,8 @@ const requests = solicitudes().map((s) => ({
   custom_id: s.id,
   params: {
     model: FAST_MODEL,
-    max_tokens: 400,
+    max_tokens: 4096,
+    thinking: { type: 'disabled' },
     tools: [registrarSolicitud],
     tool_choice: { type: 'tool', name: 'registrar_solicitud' },
     messages: [{ role: 'user', content: `Clasifica y registra:\n\n${s.texto}` }],

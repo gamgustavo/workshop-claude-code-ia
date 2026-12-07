@@ -3,7 +3,7 @@ import { client, MODEL, FAST_MODEL, textOf, title, solicitudes } from '../../sha
 import { runAgent, TOOLS, HANDLERS } from './lib.mjs';
 
 const ask = async (system, content, model = FAST_MODEL) =>
-  textOf(await client.messages.create({ model, max_tokens: 700, system, messages: [{ role: 'user', content }] }));
+  textOf(await client.messages.create({ model, max_tokens: 4096, system, messages: [{ role: 'user', content }] }));
 const data = solicitudes().slice(0, 6);
 
 // ── 1) CADENA (prompt chaining): la salida de un paso es la entrada del siguiente. Determinista y fácil de depurar.

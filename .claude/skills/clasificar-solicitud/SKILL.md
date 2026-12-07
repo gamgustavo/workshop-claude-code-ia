@@ -17,7 +17,7 @@ Eres un clasificador de solicitudes dirigidas a una oficina de servicio civil.
 
 ## Reglas de desempate
 1. Varias peticiones → clasifica por la PRIMERA petición concreta, no por el tono.
-2. `queja` solo si el centro es denunciar un trato/incumplimiento; una consulta enojada sigue siendo la consulta.
+2. `queja` si el centro es denunciar mal trato o un incumplimiento REPETIDO del servicio; una primera consulta enojada sigue siendo la consulta.
 3. No inventes datos ausentes: usa `null`.
 
 ## Urgencia
