@@ -6,13 +6,16 @@ import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-export const MODEL = process.env.MODEL ?? 'claude-sonnet-5-5';
+// Por defecto TODO el taller usa el modelo pequeño (Haiku): es el más barato y admite tool_choice forzado.
+// Para comparar con uno más grande:  $env:MODEL="claude-sonnet-5-5"  (PowerShell)  ·  set MODEL=claude-sonnet-5-5  (cmd)
 export const FAST_MODEL = process.env.FAST_MODEL ?? 'claude-haiku-5-5';
+export const MODEL = process.env.MODEL ?? FAST_MODEL;
 
 if (!process.env.ANTHROPIC_API_KEY && !process.argv.includes('--dry')) {
-  console.error('\n⚠️  Falta ANTHROPIC_API_KEY. Revisa .env.example (o usa --dry si el ejercicio lo soporta).\n');
+  console.error('\n⚠️  Falta ANTHROPIC_API_KEY. Define la clave temporal en TU terminal (ver TALLER.md, paso 3) o usa --dry si el ejercicio lo soporta.\n');
   process.exit(1);
 }
+console.error(`\x1b[2m(modelo: ${MODEL})\x1b[0m`);
 
 // apiKey de relleno solo para permitir --dry (ver arriba); las llamadas reales exigen la variable de entorno
 export const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY ?? 'dry-run' });

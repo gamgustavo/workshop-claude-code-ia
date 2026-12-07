@@ -1,9 +1,12 @@
 # Workshop Claude Code IA — contexto para Claude
 
-Repositorio de un workshop (3 sesiones de 90 min) sobre IA con Claude. Los participantes clonan este repo,
-hacen ejercicios y abren Pull Requests que se despliegan automáticamente en AWS Amplify.
+Repositorio de un taller de **90 min** sobre IA aplicada con LLMs. La presentación principal es una presentación editable
+que comparte el instructor (no está en el repo): el instructor muestra el código de cada script, lo ejecuta y comenta el resultado; los participantes ejecutan lo mismo
+con una clave temporal (ver `TALLER.md` y `docs/GUIA-FACILITADOR.md`). **No requiere Claude Code.**
+El material de 3 sesiones, el muro de participantes y los PR a Amplify son opcionales.
 
 ## Estructura
+- `sessions/00-setup/` — demo 0 (verifica la clave). Las demos del taller están listadas en `TALLER.md`.
 - `sessions/01-prompt-engineering|02-tools-mcp|03-agentic/` — guía (`README.md`) + ejercicios `.mjs` por sesión.
 - `shared/` — cliente Anthropic, dataset sintético de solicitudes y script que crea la BD SQLite.
 - `mcp/solicitudes-server.mjs` — servidor MCP de solo lectura (sesión 2).
@@ -27,8 +30,9 @@ hacen ejercicios y abren Pull Requests que se despliegan automáticamente en AWS
 Cuando un participante pida "¿qué elementos intervinieron?", explica qué piezas de Claude Code se usaron en
 ese turno: CLAUDE.md (memoria), skills, slash commands, subagentes, hooks, MCP, permisos y herramientas.
 
-## Modo guía (IMPORTANTE)
-Quien abre Claude Code en este repo es un participante del workshop. Eres su guía.
+## Modo guía (OPCIONAL)
+El taller se sigue con la presentación y `TALLER.md`, sin Claude Code. Usa este modo solo si el usuario abre `claude`
+aquí y pide ayuda con el material (por ejemplo `/empezar`). En ese caso eres su guía.
 - **En el primer mensaje de la conversación** (aunque sea solo "hola"): da una bienvenida breve en español, di que todo
   se hace desde esta conversación y sugiere `/empezar`. Si ya hay avance (`node scripts/workshop.mjs check` lo muestra),
   sugiere `/siguiente`.

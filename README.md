@@ -1,77 +1,50 @@
-# Workshop Claude Code & IA · ITZ Data
+# Taller de IA aplicada con LLMs · ITZ Data
 
-Tres sesiones prácticas de **90 minutos** sobre IA con Claude. Clonas este repo, haces los ejercicios con
-Claude Code y envías **Pull Requests**; al hacer merge, **AWS Amplify** despliega el sitio.
+Taller de **90 minutos** con demos en vivo: el instructor explica un concepto, abre el código, ejecuta el script y
+comenta el resultado. Tú ejecutas lo mismo en tu máquina. No se necesita ninguna herramienta especial: Node, Git y una terminal.
 
-🌐 Sitio: https://main.d34jy34q9pj877.amplifyapp.com · 📺 Diapositivas: `/slides/`
-
-| Sesión | Tema | Guía |
-|---|---|---|
-| 1 | Prompt engineering y salida estructurada | [`sessions/01-prompt-engineering`](sessions/01-prompt-engineering/README.md) |
-| 2 | Diseño de herramientas e integración MCP | [`sessions/02-tools-mcp`](sessions/02-tools-mcp/README.md) |
-| 3 | Arquitectura agéntica y orquestación | [`sessions/03-agentic`](sessions/03-agentic/README.md) |
-
-## Inicio rápido (5 min)
-
-Requisitos: **Node ≥ 22.5**, Git, [Claude Code](https://claude.com/claude-code) y una `ANTHROPIC_API_KEY`.
-
-```powershell
-# 1. Haz fork en GitHub, luego:
-git clone https://github.com/<tu-usuario>/workshop-claude-code-ia.git
-cd workshop-claude-code-ia
-npm install
-
-# 2. Tu API key SOLO en tu terminal (nunca en el repo)
-$env:ANTHROPIC_API_KEY = "sk-ant-..."
-
-# 3. Abre Claude Code: él te da la bienvenida y te guía
-claude
-```
-Dentro de Claude Code escribe **`/empezar`**: revisa tu entorno, te ayuda a instalar lo que falte y te explica cómo seguir.
-
-### Todo se hace desde la conversación con Claude
-| Comando | Qué hace |
+| Si eres… | Empieza aquí |
 |---|---|
-| `/empezar` | Bienvenida, diagnóstico del entorno e instalación guiada |
-| `/sesion 1` | Agenda de la sesión (1, 2 o 3) |
-| `/ejercicio 1.1` | Guía paso a paso: explica, ejecuta, interpreta tu salida, te pregunta y te propone un reto |
-| `/siguiente` | Te lleva al próximo ejercicio pendiente (guarda tu avance en `.workshop-state/`) |
-| `/explica-elementos` | Qué piezas de Claude Code intervinieron |
-| `/nuevo-participante <usuario> "Rol"` | Crea tu ficha para el muro del sitio |
+| **Participante** | [`TALLER.md`](TALLER.md): preparación, clave temporal y las demos en orden |
+| **Instructor** | [`docs/GUIA-FACILITADOR.md`](docs/GUIA-FACILITADOR.md): antes / durante / después, agenda minuto a minuto, costo |
+| **Presentación** | Presentación editable que comparte el instructor; el guion completo de las demos está en `TALLER.md` |
 
-> La `ANTHROPIC_API_KEY` se define en **tu** terminal *antes* de abrir `claude` (nunca en el chat). Catálogo de ejercicios: `sessions/ejercicios.json`.
-
-## ¿Qué elementos de Claude Code intervienen?
-Este repo está equipado para *verlos funcionar*:
-
-| Elemento | Archivo | Se activa cuando… |
+## Qué se ve (11 demos)
+| Bloque | Concepto | Comando |
 |---|---|---|
-| Memoria | `CLAUDE.md` | Siempre al iniciar |
-| Slash commands | `.claude/commands/*.md` | Escribes `/nombre` |
-| Skill | `.claude/skills/clasificar-solicitud/` | Pegas el texto de una solicitud |
-| Subagente | `.claude/agents/revisor-independiente.md` | Pides una revisión independiente |
-| Hooks | `.claude/settings.json`, `scripts/hooks/` | Inicio de sesión, antes/después de usar herramientas |
-| MCP | `.mcp.json`, `mcp/solicitudes-server.mjs` | Preguntas por las solicitudes |
-| Permisos | `.claude/settings.json` | Una herramienta pide ejecutarse |
+| Fundamentos | Una llamada a un LLM: tokens y `stop_reason` | `npm run s0:00` |
+| Prompts | Vago vs explícito · ejemplos (few-shot) | `npm run s1:01` · `s1:02` |
+| Salida estructurada | Esquema como contrato · validación y reintento | `npm run s1:03` · `s1:04` |
+| Confianza | Calibración y revisión humana | `npm run s1:07` |
+| Herramientas y MCP | Diseño · errores estructurados · servidor MCP sin modelo | `npm run s2:01` · `s2:02` · `s2:04` |
+| Agentes | Bucle agéntico · reglas de negocio en código | `npm run s3:01` · `s3:05` |
 
-Después de cualquier prompt: `/explica-elementos` (o `node scripts/show-trace.mjs`).
-
-## Flujo de contribución → despliegue
+## Inicio rápido
+```powershell
+git clone <URL-del-repo>
+cd <carpeta-del-repo>
+npm install
+$env:ANTHROPIC_API_KEY = "la-clave-temporal"   # PowerShell; ver TALLER.md para cmd / bash
+npm run s0:00
 ```
-fork → rama → cambios (con Claude Code) → npm run validate → PR → CI → merge a main → Amplify build → sitio actualizado
-```
-Detalles en [CONTRIBUTING.md](CONTRIBUTING.md). Despliegue y administración en [docs/DEPLOY.md](docs/DEPLOY.md).
+La clave la comparte el instructor durante la sesión y se **revoca al terminar**. Va solo en tu terminal: nunca en el repo ni en un chat.
+Por defecto se usa un modelo pequeño y económico (`shared/client.mjs`; cámbialo con la variable `MODEL`).
 
 ## Estructura
 ```
-sessions/        guías y ejercicios por sesión
-shared/          cliente Anthropic, dataset sintético, creación de la BD SQLite
-mcp/             servidor MCP de solo lectura
-participants/    una ficha JSON por participante (alimenta el muro del sitio)
-site/ slides/    sitio y presentaciones → scripts/build.mjs → dist/
-.claude/         comandos, skills, subagentes y settings (hooks, permisos)
-.github/         CI, PR template, workflow de @claude
-amplify.yml      build de Amplify
+TALLER.md          guía del participante
+docs/              guía del facilitador y despliegue
+slides/            diapositivas del material extendido (s1–s3)
+sessions/          scripts de las demos (00-setup, 01-prompt-engineering, 02-tools-mcp, 03-agentic)
+shared/            cliente Anthropic, dataset sintético, creación de la BD SQLite
+mcp/               servidor MCP de solo lectura
 ```
 
-> Los datos de `shared/data/` son **sintéticos**. No incluyas datos personales reales en ningún ejercicio ni PR.
+## Material extendido (opcional)
+- **3 sesiones completas** de 90 min: `sessions/*/README.md`, `slides/s1|s2|s3.html` y el catálogo `sessions/ejercicios.json`
+  (26 ejercicios; más demos como lotes, multi-pasada, tool_choice, patrones multi-agente, Agent SDK, hooks y sesiones).
+- **Claude Code** (opcional): el repo incluye ejemplos de `CLAUDE.md`, comandos, skill, subagente, hooks y MCP en `.claude/` y `.mcp.json`.
+  Si abres `claude` aquí, escribe `/empezar` para una guía conversacional. No es necesario para el taller.
+- **Muro de participantes y PR a Amplify:** [`CONTRIBUTING.md`](CONTRIBUTING.md) y [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+> Los datos de `shared/data/` son **sintéticos**. No incluyas datos personales reales en ningún ejercicio.
